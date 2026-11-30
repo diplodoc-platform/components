@@ -1,5 +1,12 @@
 # История изменений
 
+## [5.24.7](https://github.com/diplodoc-platform/components/compare/v5.24.6...v5.24.7) (2026-11-30)
+
+
+### Bug Fixes
+
+* summary redesign ([#823](https://github.com/diplodoc-platform/components/issues/823)) ([82e6cf3](https://github.com/diplodoc-platform/components/commit/82e6cf38bd0ad1fb39d8b0ce9b11f674b8968c9e))
+
 ## [5.24.6](https://github.com/diplodoc-platform/components/compare/v5.24.5...v5.24.6) (2026-11-27)
 
 

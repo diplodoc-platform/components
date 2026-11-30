@@ -1,5 +1,6 @@
 import React, {useCallback, useState} from 'react';
 import {Select} from '@gravity-ui/uikit';
+import {ListVirtualizer} from '@gravity-ui/uikit/virtualizer';
 
 import {useTranslation} from '../../hooks';
 
@@ -25,12 +26,14 @@ export const VersionsSelect: React.FC<VersionsSelectProps> = (props) => {
     );
 
     return (
-        <Select
-            placeholder={t('versions-select-placeholder')}
-            value={[version]}
-            options={versions.map((value) => ({value, content: value}))}
-            onUpdate={onUpdate}
-            className={className}
-        />
+        <ListVirtualizer minItemsCount={50}>
+            <Select
+                placeholder={t('versions-select-placeholder')}
+                value={[version]}
+                options={versions.map((value) => ({value, content: value}))}
+                onUpdate={onUpdate}
+                className={className}
+            />
+        </ListVirtualizer>
     );
 };

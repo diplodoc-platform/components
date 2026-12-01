@@ -14,7 +14,9 @@ export type InterfaceKey =
     | 'feedback-comment'
     | 'edit'
     | 'subscribe'
-    | 'contributors';
+    | 'contributors'
+    | 'markdown-actions'
+    | 'markdown-button';
 
 export type MarkdownActionsMode = 'visible' | 'dropdown' | 'none';
 

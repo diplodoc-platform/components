@@ -1,7 +1,7 @@
 import {expect, test} from '@playwright/test';
 
 import {loadDocumentPage} from '../../utils';
-import {DOC_PAGE_MARKDOWN_ACTIONS_HIDDEN_URL} from '../../constants';
+import {DOC_PAGE_MARKDOWN_ACTIONS_HIDDEN_URL, DOC_PAGE_URL} from '../../constants';
 
 test.beforeEach(async ({page}) => {
     await loadDocumentPage(page);
@@ -82,6 +82,78 @@ test.describe('Controls test', () => {
         await expect(page.getByRole('button', {name: 'View as Markdown'})).toHaveCount(0);
         await expect(page.getByRole('link', {name: 'View as Markdown'})).toHaveCount(0);
     });
+
+    for (const {name, args, button, menu, copy} of [
+        {name: 'default', args: '', button: true, menu: true, copy: false},
+        {
+            name: 'actions hidden',
+            args: 'HideMarkdownActions:true',
+            button: true,
+            menu: false,
+            copy: false,
+        },
+        {
+            name: 'button hidden',
+            args: 'HideMarkdownButton:true',
+            button: false,
+            menu: true,
+            copy: false,
+        },
+        {
+            name: 'both hidden',
+            args: 'HideMarkdownActions:true;HideMarkdownButton:true',
+            button: false,
+            menu: false,
+            copy: false,
+        },
+        {
+            name: 'visible actions hidden',
+            args: 'MarkdownActions:visible;HideMarkdownActions:true',
+            button: true,
+            menu: false,
+            copy: false,
+        },
+        {
+            name: 'visible actions with button hidden',
+            args: 'MarkdownActions:visible;HideMarkdownButton:true',
+            button: false,
+            menu: false,
+            copy: true,
+        },
+    ]) {
+        test(`Markdown visibility: ${name}`, async ({page}) => {
+            const url = new URL(DOC_PAGE_URL);
+            url.searchParams.set('args', args);
+            await loadDocumentPage(page, url.toString());
+
+            const controls = page.locator('.dc-controls');
+            const markdownButton = page.locator('.dc-doc-page__markdown-button a');
+            await expect(markdownButton).toHaveCount(button ? 1 : 0);
+            await expect(controls.locator('.g-dropdown-menu__switcher-wrapper')).toHaveCount(
+                menu ? 1 : 0,
+            );
+            await expect(controls.getByRole('button', {name: 'Copy as Markdown'})).toHaveCount(
+                copy ? 1 : 0,
+            );
+            await expect(
+                page.locator('.dc-controls > .dc-controls__divider:last-child'),
+            ).toHaveCount(0);
+
+            if (button) {
+                await expect(markdownButton).toHaveAttribute('href', '/docs/overview/index.md');
+                await page
+                    .context()
+                    .route('**/docs/overview/index.md', (route) =>
+                        route.fulfill({body: '# Markdown companion', contentType: 'text/markdown'}),
+                    );
+                const popupPromise = page.waitForEvent('popup');
+                await markdownButton.click();
+                const popup = await popupPromise;
+                await expect(popup.locator('body')).toContainText('# Markdown companion');
+                await popup.close();
+            }
+        });
+    }
 
     test('SettingsControl test', async ({page}) => {
         const controls = page.locator('.dc-doc-page__controls');

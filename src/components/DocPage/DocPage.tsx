@@ -528,7 +528,7 @@ class DocPage extends React.Component<DocPageInnerProps, DocPageState> {
     private renderMarkdownButton() {
         const {mdDocsUrl, onMdDocsButtonClick} = this.props;
 
-        if (!mdDocsUrl || this.markdownActionsMode === 'none') {
+        if (!mdDocsUrl || this.markdownActionsMode === 'none' || this.isHidden('markdown-button')) {
             return null;
         }
 
@@ -846,7 +846,9 @@ class DocPage extends React.Component<DocPageInnerProps, DocPageState> {
                         availableLangs={availableLangs}
                         pdfLink={headerPdfLink}
                         pdfIconConfig={headerPdfIconConfig}
-                        showMarkdownActions={this.hasMarkdownCompanion}
+                        showMarkdownActions={
+                            this.hasMarkdownCompanion && !this.isHidden('markdown-actions')
+                        }
                         markdownActions={this.markdownActionsMode}
                         mdDocsUrl={mdDocsUrl}
                         onMdDocsButtonClick={onMdDocsButtonClick}

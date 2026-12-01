@@ -43,6 +43,8 @@ type DocPageDemoProps = StoryArgs & {
     HeadingCount?: number;
     Summary?: string;
     MarkdownActions?: MarkdownActionsMode;
+    HideMarkdownActions?: boolean;
+    HideMarkdownButton?: boolean;
 };
 
 const DocPageDemo = (args: DocPageDemoProps) => {
@@ -75,6 +77,8 @@ const DocPageDemo = (args: DocPageDemoProps) => {
         'feedback-comment': true,
         markdownActions: args.MarkdownActions,
         ...(args['HideAsideFeedback'] ? {'feedback-aside': false} : {}),
+        ...(args.HideMarkdownActions ? {'markdown-actions': false} : {}),
+        ...(args.HideMarkdownButton ? {'markdown-button': false} : {}),
     };
 
     return (
@@ -116,6 +120,8 @@ export default {
             control: 'select',
             options: ['visible', 'dropdown', 'none'],
         },
+        HideMarkdownActions: {control: 'boolean'},
+        HideMarkdownButton: {control: 'boolean'},
         AvailableLangs: availableLangsArgType,
     },
 };

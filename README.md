@@ -66,6 +66,21 @@ Append css
 @import '@doc-tools/transform/dist/css/yfm.css';
 ```
 
+### Markdown controls
+
+`DocPage` supports independent visibility of the Markdown actions in its controls
+and the Markdown link below the title through `viewerInterface` (or the surrounding
+`InterfaceProvider`). For example, keep the link and hide the actions:
+
+```tsx
+<DocPage {...props} viewerInterface={{'markdown-actions': false}} />
+```
+
+Set `'markdown-button': false` to hide only the link below the title. The link still
+requires `mdDocsUrl`. Both controls keep their existing defaults when these keys
+are omitted. The existing `markdownActions` modes are unchanged: `'dropdown'` and
+`'visible'` select the actions layout, while `'none'` hides both controls.
+
 ## Development
 
 To build the project correctly you need to install `python@2`.

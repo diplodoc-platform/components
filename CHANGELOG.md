@@ -1,5 +1,25 @@
 # История изменений
 
+## [6.0.0](https://github.com/diplodoc-platform/components/compare/v5.24.7...v6.0.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **components:** require React 18 for Page Constructor 9
+* **components:** Components require UIKit 8 and React 18 or 19.
+
+### Features
+
+* **components:** migrate to UIKit 8 and Page Constructor 9 ([23f1da5](https://github.com/diplodoc-platform/components/commit/23f1da52d9ef7c73c9e0003cde4b10e942cd4ac1))
+
+
+### Bug Fixes
+
+* **components:** require React 18 for Page Constructor 9 ([3116706](https://github.com/diplodoc-platform/components/commit/3116706aab9d044bbeb504c47b0901353ba10bae))
+* **deps:** deduplicate Markdown-it 15 in Components ([dc8c012](https://github.com/diplodoc-platform/components/commit/dc8c0120cdddba6365e0411cdea43960df6a5791))
+* preserve long version list behavior on UIKit 8 ([#831](https://github.com/diplodoc-platform/components/issues/831)) ([598b563](https://github.com/diplodoc-platform/components/commit/598b56327789bc496d87adfdc0e2ea25ca758712))
+* **storybook:** load the published Transform 5 stylesheet ([289f425](https://github.com/diplodoc-platform/components/commit/289f425dc0a4a52c56c0c077d00a10e4033ffc77))
+
 ## [5.24.7](https://github.com/diplodoc-platform/components/compare/v5.24.6...v5.24.7) (2026-11-30)
 
 

@@ -11,18 +11,17 @@ interface DateTimeFormatter {
 }
 
 const defaultRegion = 'en';
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+const LONG_DATE_OPTIONS = {year: 'numeric', month: 'long', day: 'numeric'} as const;
 
 const dateTimeFormatters: Map<string, DateTimeFormatter> = new Map();
+const moscowDateTimeFormatters = new Map<string, Intl.DateTimeFormat>();
 
 function getDateTimeFormatter(localeCode: string): DateTimeFormatter {
     if (!dateTimeFormatters.has(localeCode)) {
         const formatters = {
             // December 20, 2012
-            longDate: new Intl.DateTimeFormat(localeCode, {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-            }),
+            longDate: new Intl.DateTimeFormat(localeCode, LONG_DATE_OPTIONS),
             // 4/30/2021
             shortDate: new Intl.DateTimeFormat(localeCode, {
                 year: 'numeric',
@@ -75,3 +74,21 @@ export const format = (
 ) => {
     return getDateTimeFormatter(localeCode)[formatCode].format(new Date(date));
 };
+
+export function formatArticleDate(date: string, localeCode = defaultRegion): string {
+    // Date-only values name a Moscow calendar day. Timestamps use the reader's time zone.
+    if (!DATE_ONLY.test(date)) {
+        return format(date, 'longDate', localeCode);
+    }
+
+    let formatter = moscowDateTimeFormatters.get(localeCode);
+    if (!formatter) {
+        formatter = new Intl.DateTimeFormat(localeCode, {
+            ...LONG_DATE_OPTIONS,
+            timeZone: 'Europe/Moscow',
+        });
+        moscowDateTimeFormatters.set(localeCode, formatter);
+    }
+
+    return formatter.format(new Date(date));
+}

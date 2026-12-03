@@ -128,10 +128,13 @@ test.describe('Controls test', () => {
 
             const controls = page.locator('.dc-controls');
             const markdownButton = page.locator('.dc-doc-page__markdown-button a');
+            const markdownMenu = controls.getByRole('button', {
+                name: 'Markdown actions',
+                exact: true,
+            });
+
             await expect(markdownButton).toHaveCount(button ? 1 : 0);
-            await expect(controls.locator('.g-dropdown-menu__switcher-wrapper')).toHaveCount(
-                menu ? 1 : 0,
-            );
+            await expect(markdownMenu).toHaveCount(menu ? 1 : 0);
             await expect(controls.getByRole('button', {name: 'Copy as Markdown'})).toHaveCount(
                 copy ? 1 : 0,
             );

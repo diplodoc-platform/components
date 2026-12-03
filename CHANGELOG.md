@@ -1,5 +1,17 @@
 # История изменений
 
+## [6.1.0](https://github.com/diplodoc-platform/components/compare/v6.0.0...v6.1.0) (2026-12-03)
+
+
+### Features
+
+* **DocPage:** allow independent Markdown control visibility ([cb7af6b](https://github.com/diplodoc-platform/components/commit/cb7af6b20331b4580398e1290ef5001b2d47b49c))
+
+
+### Bug Fixes
+
+* preserve the Moscow day for article dates DOCSTOOLS-7096 ([b6bfd3f](https://github.com/diplodoc-platform/components/commit/b6bfd3fcac458dae053d70cc62a88ca2c23f7a8f))
+
 ## [6.0.0](https://github.com/diplodoc-platform/components/compare/v5.24.7...v6.0.0) (2026-12-01)
 
 

@@ -125,8 +125,9 @@ function GalleryCursorDemo() {
                     data-gallery="true"
                 />
             </div>
+            <svg aria-label="Outside image" role="img" className="dc-gallery__item" />
         </div>
     );
 }
 
-export const CursorLifecycle = {render: GalleryCursorDemo};
+export const CursorLifecycle = {tags: ['!autodocs', '!dev'], render: GalleryCursorDemo};

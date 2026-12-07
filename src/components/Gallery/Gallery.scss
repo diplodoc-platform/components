@@ -1,6 +1,6 @@
 @use './cursor';
 
-@include cursor.zoom-cursor;
+@include cursor.zoom-cursor('dc-gallery__item_active');
 
 .dc-gallery__iframe {
     width: 100%;

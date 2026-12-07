@@ -11,12 +11,15 @@ export interface GalleryProps {
     contentSelector?: string;
 }
 
-const cursorClass = 'dc-gallery__item';
+// Galleries from the same module share a single pointer listener and cursor marker.
+const cursorClasses = ['dc-gallery__item', 'dc-gallery__item_active'];
 const activeScopes = new Set<{selector: string}>();
-let markedMedia: Element | null = null;
+let markedMedia: {element: Element; addedClasses: string[]} | null = null;
 
 function clearCursor() {
-    markedMedia?.classList.remove(cursorClass);
+    if (!markedMedia) return;
+
+    markedMedia.element.classList.remove(...markedMedia.addedClasses);
     markedMedia = null;
 }
 
@@ -29,21 +32,24 @@ function handlePointerOver(event: PointerEvent) {
         event.target instanceof Element ? event.target.closest<HTMLElement>('img, svg') : null;
     const zoomable = media && isInScope(media) && !media.closest('a') && isMediaElement(media);
 
-    if (zoomable && media === markedMedia) {
+    const next = zoomable ? media : null;
+
+    if (next === (markedMedia?.element ?? null)) {
         return;
     }
 
     clearCursor();
 
-    if (zoomable && !media.classList.contains(cursorClass)) {
-        media.classList.add(cursorClass);
-        markedMedia = media;
+    if (next) {
+        const addedClasses = cursorClasses.filter((name) => !next.classList.contains(name));
+        next.classList.add(...addedClasses);
+        markedMedia = {element: next, addedClasses};
     }
 }
 
 const GalleryCore: React.FC<{contentSelector: string}> = ({contentSelector}) => {
     useEffect(() => {
-        // Instances may share a selector or cover the same image.
+        // An object gives each instance its own registration, even for identical selectors.
         const scope = {selector: contentSelector};
         activeScopes.add(scope);
         document.addEventListener('pointerover', handlePointerOver, true);
@@ -51,7 +57,7 @@ const GalleryCore: React.FC<{contentSelector: string}> = ({contentSelector}) => 
         return () => {
             activeScopes.delete(scope);
 
-            if (markedMedia && !isInScope(markedMedia)) {
+            if (markedMedia && !isInScope(markedMedia.element)) {
                 clearCursor();
             }
 

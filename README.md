@@ -73,7 +73,9 @@ Append css
 `@diplodoc/components/gallery` exposes the same `Gallery` as the root export. Use
 this entry in a lazy article bundle to load gallery styles without importing the
 other document components. It uses the surrounding `InterfaceProvider` and accepts
-a `contentSelector` for the article body.
+a `contentSelector` for the article body. In the host application, load
+`@gravity-ui/uikit/styles/styles.css`, wrap the article in the UIKit `ThemeProvider`,
+and configure the host language with `configure` as shown above.
 
 ```tsx
 import {Gallery} from '@diplodoc/components/gallery';

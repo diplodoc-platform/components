@@ -1,7 +1,2 @@
-@use 'sass:meta';
 @use '@gravity-ui/uikit/styles/styles.css';
 @use './styles/yfm.scss';
-
-.dc-doc-page {
-    @include meta.load-css('../packages/gallery/src/cursor.css');
-}

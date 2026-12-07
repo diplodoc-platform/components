@@ -50,33 +50,30 @@
   "scripts": {
     "deps:install": "npm ci",
     "deps:truncate": "npm prune --production",
-    "typecheck": "npm run build:gallery && tsc -b --noEmit",
+    "typecheck": "tsc -b --noEmit",
     "test": "playwright test --config=playwright/unit.config.ts",
-    "test:package": "node --test test/package/gallery.test.mjs",
     "playwright": "playwright test --config=playwright/playwright.config.ts",
     "playwright:update": "npm run playwright -- -u",
     "playwright:docker": "./playwright/playwright-docker.sh npm run playwright --",
     "playwright:docker:update": "./playwright/playwright-docker.sh npm run playwright:update --",
     "playwright:docker:clear-cache": "./playwright/playwright-docker.sh clear-cache",
     "playwright:docker:windows": "./playwright/playwright-docker-windows.sh",
-    "dev": "npm run build:gallery && node esbuild/build.js --watch",
+    "dev": "node esbuild/build.js --watch",
     "build:clean": "rm -rf build",
-    "build:gallery": "npm --prefix packages/gallery run build",
     "build:compile": "node esbuild/build.js",
     "_build:declarations:esm": "tsc --emitDeclarationOnly -p tsconfig.esm.json",
     "_build:declarations:cjs": "tsc --emitDeclarationOnly -p tsconfig.cjs.json",
-    "build": "run-s build:clean build:gallery build:compile _build:declarations:*",
+    "build": "run-s build:clean build:compile _build:declarations:*",
     "prepublishOnly": "npm run lint && npm run test && npm run build",
     "lint": "lint",
     "lint:fix": "lint fix",
     "pre-commit": "lint-staged",
     "prepare": "husky || true",
     "lock": "npm install --no-workspaces --package-lock-only --ignore-scripts",
-    "storybook:start": "npm run build:gallery && storybook dev -p 6006",
-    "storybook:build": "npm run build:gallery && storybook build"
+    "storybook:start": "storybook dev -p 6006",
+    "storybook:build": "storybook build"
   },
   "dependencies": {
-    "@diplodoc/gallery": "^1.0.0",
     "@diplodoc/themes": "^1.2.0",
     "@gravity-ui/components": "^5.0.0",
     "@gravity-ui/icons": "^2.5.0",
@@ -118,7 +115,6 @@
     "@types/react-helmet": "^6.1.11",
     "@types/react-transition-group": "^4.4.10",
     "autoprefixer": "^10.4.15",
-    "esbuild": "^0.27.3",
     "esbuild-sass-plugin": "^3.3.1",
     "npm-run-all": "^4.1.5",
     "postcss": "^8.4.28",
@@ -152,8 +148,5 @@
     "react-i18next": {
       "typescript": "$typescript"
     }
-  },
-  "workspaces": [
-    "packages/gallery"
-  ]
+  }
 }

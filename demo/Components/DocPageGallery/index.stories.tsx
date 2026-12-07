@@ -1,10 +1,16 @@
 import type {VcsType} from '@diplodoc/components';
 
+import {useState} from 'react';
 import {Icon, configure as configureUikit} from '@gravity-ui/uikit';
 import cn from 'bem-cn-lite';
 import {SquareListUl} from '@gravity-ui/icons';
 
-import {DocPage, configure as configureDocs} from '@diplodoc/components';
+import {
+    DocPage,
+    Gallery,
+    InterfaceProvider,
+    configure as configureDocs,
+} from '@diplodoc/components';
 
 import {ServiceLink} from '../shared/service-link';
 import {TocTitleIcon} from '../shared/toc-title-icon';
@@ -87,3 +93,40 @@ export const DocPageGallery = {
         HideFeedback: false,
     },
 };
+
+function GalleryCursorDemo() {
+    const [enabled, setEnabled] = useState(true);
+    const [selector, setSelector] = useState('.article');
+    const [secondGallery, setSecondGallery] = useState(false);
+
+    return (
+        <div>
+            <button onClick={() => setEnabled(!enabled)}>Toggle gallery</button>
+            <button onClick={() => setSelector('.other')}>Change selector</button>
+            <button onClick={() => setSecondGallery(!secondGallery)}>Toggle second gallery</button>
+            <InterfaceProvider interface={{gallery: enabled}}>
+                <Gallery contentSelector={selector} />
+            </InterfaceProvider>
+            {secondGallery && <Gallery contentSelector=".overlap" />}
+            <div className="article overlap">
+                <svg
+                    aria-label="Article image"
+                    role="img"
+                    width="100"
+                    height="100"
+                    data-gallery="true"
+                >
+                    <rect width="100" height="100" fill="blue" />
+                </svg>
+                <svg
+                    aria-label="Decorated image"
+                    role="img"
+                    className="dc-gallery__item"
+                    data-gallery="true"
+                />
+            </div>
+        </div>
+    );
+}
+
+export const CursorLifecycle = {render: GalleryCursorDemo};

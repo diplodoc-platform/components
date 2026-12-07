@@ -11,23 +11,53 @@ export interface GalleryProps {
     contentSelector?: string;
 }
 
+const cursorClass = 'dc-gallery__item';
+const activeScopes = new Set<{selector: string}>();
+let markedMedia: Element | null = null;
+
+function clearCursor() {
+    markedMedia?.classList.remove(cursorClass);
+    markedMedia = null;
+}
+
+function isInScope(media: Element) {
+    return Array.from(activeScopes).some(({selector}) => media.closest(selector));
+}
+
+function handlePointerOver(event: PointerEvent) {
+    const media =
+        event.target instanceof Element ? event.target.closest<HTMLElement>('img, svg') : null;
+    const zoomable = media && isInScope(media) && !media.closest('a') && isMediaElement(media);
+
+    if (zoomable && media === markedMedia) {
+        return;
+    }
+
+    clearCursor();
+
+    if (zoomable && !media.classList.contains(cursorClass)) {
+        media.classList.add(cursorClass);
+        markedMedia = media;
+    }
+}
+
 const GalleryCore: React.FC<{contentSelector: string}> = ({contentSelector}) => {
     useEffect(() => {
-        const handlePointerOver = (event: PointerEvent) => {
-            if (!(event.target instanceof Element)) return;
-
-            const media = event.target.closest<HTMLElement>('img, svg');
-            if (!media || !media.closest(contentSelector)) return;
-
-            const isZoomable = isMediaElement(media) && !media.closest('a');
-
-            media.classList.toggle('dc-gallery__item', isZoomable);
-        };
-
+        // Instances may share a selector or cover the same image.
+        const scope = {selector: contentSelector};
+        activeScopes.add(scope);
         document.addEventListener('pointerover', handlePointerOver, true);
 
         return () => {
-            document.removeEventListener('pointerover', handlePointerOver, true);
+            activeScopes.delete(scope);
+
+            if (markedMedia && !isInScope(markedMedia)) {
+                clearCursor();
+            }
+
+            if (!activeScopes.size) {
+                document.removeEventListener('pointerover', handlePointerOver, true);
+            }
         };
     }, [contentSelector]);
 

@@ -42,6 +42,10 @@
       "require": {
         "types": "./build/cjs/components/Gallery/index.d.ts",
         "default": "./build/cjs/components/Gallery/index.js"
+      },
+      "default": {
+        "types": "./build/esm/components/Gallery/index.d.ts",
+        "default": "./build/esm/components/Gallery/index.js"
       }
     },
     "./styles": "./build/index.css",
@@ -57,6 +61,13 @@
   ],
   "main": "build/esm/index.js",
   "typings": "build/esm/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "gallery": [
+        "build/esm/components/Gallery/index.d.ts"
+      ]
+    }
+  },
   "scripts": {
     "deps:install": "npm ci",
     "deps:truncate": "npm prune --production",
@@ -108,8 +119,8 @@
     "url": "^0.11.1"
   },
   "peerDependencies": {
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
   },
   "devDependencies": {
     "@diplodoc/infra": "2.5.0",

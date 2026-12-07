@@ -7,7 +7,6 @@ node_modules
 /lib
 /dist
 /build
-/packages/gallery/build
 /cache
 /coverage
 /external

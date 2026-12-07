@@ -101,7 +101,7 @@
     "react-dom": "^18.0.0"
   },
   "devDependencies": {
-    "@diplodoc/infra": "2.4.0",
+    "@diplodoc/infra": "2.5.0",
     "@diplodoc/transform": "^5.0.0",
     "@playwright/test": "^1.60.0",
     "@storybook/react-vite": "^10.4.6",

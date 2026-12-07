@@ -37,15 +37,6 @@
     @include yfm-dark-hc.gravity-colors-for-diplodoc-dark-hc();
 }
 
-.dc-doc-page {
-    img[class~='dc-gallery__item'],
-    svg[class~='dc-gallery__item'] {
-        &:not(a *) {
-            cursor: zoom-in;
-        }
-    }
-}
-
 .dc-doc-page .yfm {
     color: var(--yfm-color-text);
 

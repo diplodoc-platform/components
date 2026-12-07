@@ -1,0 +1,6 @@
+@mixin zoom-cursor {
+    img.dc-gallery__item:not(a *),
+    svg.dc-gallery__item:not(a *) {
+        cursor: zoom-in;
+    }
+}

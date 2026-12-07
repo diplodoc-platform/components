@@ -3,6 +3,7 @@
   "compilerOptions": {
     "lib": ["DOM", "ES2017"],
     "module": "ESNext",
+    "moduleResolution": "bundler",
     "allowJs": false,
     "importHelpers": true,
     "resolveJsonModule": true,

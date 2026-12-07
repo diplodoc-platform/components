@@ -52,6 +52,7 @@
     "deps:truncate": "npm prune --production",
     "typecheck": "npm run build:gallery && tsc -b --noEmit",
     "test": "playwright test --config=playwright/unit.config.ts",
+    "test:package": "node --test test/package/gallery.test.mjs",
     "playwright": "playwright test --config=playwright/playwright.config.ts",
     "playwright:update": "npm run playwright -- -u",
     "playwright:docker": "./playwright/playwright-docker.sh npm run playwright --",

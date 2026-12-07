@@ -1,3 +1,4 @@
+@use '../components/Gallery/cursor';
 @use 'mixins';
 @use 'variables';
 @use '@diplodoc/themes/lib/gravity/light.scss' as yfm-light;
@@ -38,12 +39,7 @@
 }
 
 .dc-doc-page {
-    img[class~='dc-gallery__item'],
-    svg[class~='dc-gallery__item'] {
-        &:not(a *) {
-            cursor: zoom-in;
-        }
-    }
+    @include cursor.zoom-cursor;
 }
 
 .dc-doc-page .yfm {

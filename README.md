@@ -68,6 +68,19 @@ Append css
 @import '@diplodoc/transform/dist/css/yfm.css';
 ```
 
+### Gallery
+
+`@diplodoc/components/gallery` exposes the same `Gallery` as the root export. Use
+this entry in a lazy article bundle to load gallery styles without importing the
+other document components. It uses the surrounding `InterfaceProvider` and accepts
+a `contentSelector` for the article body.
+
+```tsx
+import {Gallery} from '@diplodoc/components/gallery';
+
+<Gallery contentSelector=".article-body" />;
+```
+
 ### Markdown controls
 
 `DocPage` supports independent visibility of the Markdown actions in its controls

@@ -19,19 +19,29 @@
   "exports": {
     ".": {
       "import": {
-        "types": "./build/esm/index.d.js",
+        "types": "./build/esm/index.d.ts",
         "style": "./build/index.css",
         "default": "./build/esm/index.js"
       },
       "require": {
-        "types": "./build/cjs/index.d.js",
+        "types": "./build/cjs/index.d.ts",
         "style": "./build/index.css",
         "default": "./build/cjs/index.js"
       },
       "default": {
-        "types": "./build/esm/index.d.js",
+        "types": "./build/esm/index.d.ts",
         "style": "./build/index.css",
         "default": "./build/esm/index.js"
+      }
+    },
+    "./gallery": {
+      "import": {
+        "types": "./build/esm/components/Gallery/index.d.ts",
+        "default": "./build/esm/components/Gallery/index.js"
+      },
+      "require": {
+        "types": "./build/cjs/components/Gallery/index.d.ts",
+        "default": "./build/cjs/components/Gallery/index.js"
       }
     },
     "./styles": "./build/index.css",
@@ -52,6 +62,7 @@
     "deps:truncate": "npm prune --production",
     "typecheck": "tsc -b --noEmit",
     "test": "playwright test --config=playwright/unit.config.ts",
+    "test:package": "node --test test/package/gallery.test.mjs",
     "playwright": "playwright test --config=playwright/playwright.config.ts",
     "playwright:update": "npm run playwright -- -u",
     "playwright:docker": "./playwright/playwright-docker.sh npm run playwright --",
@@ -97,8 +108,8 @@
     "url": "^0.11.1"
   },
   "peerDependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
     "@diplodoc/infra": "2.5.0",

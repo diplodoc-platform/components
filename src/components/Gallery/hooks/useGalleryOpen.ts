@@ -78,7 +78,8 @@ function handleClick(event: MouseEvent) {
     const clickedIndex = galleryMedia.indexOf(media);
     if (clickedIndex === -1) return;
 
-    scope.openGallery(galleryMedia.map(buildGalleryItem), clickedIndex);
+    const items = galleryMedia.map((media, index) => buildGalleryItem(media, index));
+    scope.openGallery(items, clickedIndex);
 }
 
 export function useGalleryOpen({contentSelector}: UseGalleryOpenProps) {

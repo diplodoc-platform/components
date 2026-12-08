@@ -101,9 +101,15 @@ function GalleryCursorDemo() {
 
     return (
         <div>
-            <button onClick={() => setEnabled(!enabled)}>Toggle gallery</button>
-            <button onClick={() => setSelector('.other')}>Change selector</button>
-            <button onClick={() => setSecondGallery(!secondGallery)}>Toggle second gallery</button>
+            <button type="button" onClick={() => setEnabled(!enabled)}>
+                Toggle gallery
+            </button>
+            <button type="button" onClick={() => setSelector('.other')}>
+                Change selector
+            </button>
+            <button type="button" onClick={() => setSecondGallery(!secondGallery)}>
+                Toggle second gallery
+            </button>
             <InterfaceProvider interface={{gallery: enabled}}>
                 <Gallery contentSelector={selector} />
             </InterfaceProvider>
@@ -112,11 +118,11 @@ function GalleryCursorDemo() {
                 <svg
                     aria-label="Article image"
                     role="img"
-                    width="100"
-                    height="100"
+                    width="180"
+                    height="180"
                     data-gallery="true"
                 >
-                    <rect width="100" height="100" fill="blue" />
+                    <rect width="180" height="180" fill="blue" />
                 </svg>
                 <svg
                     aria-label="Decorated image"
@@ -124,6 +130,17 @@ function GalleryCursorDemo() {
                     className="dc-gallery__item"
                     data-gallery="true"
                 />
+                <div className="overlap">
+                    <svg
+                        aria-label="Nested image"
+                        role="img"
+                        width="60"
+                        height="60"
+                        data-gallery="true"
+                    >
+                        <rect width="60" height="60" fill="green" />
+                    </svg>
+                </div>
             </div>
             <svg aria-label="Outside image" role="img" className="dc-gallery__item" />
         </div>

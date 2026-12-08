@@ -77,6 +77,12 @@ a `contentSelector` for the article body. In the host application, load
 `@gravity-ui/uikit/styles/styles.css`, wrap the article in the UIKit `ThemeProvider`,
 and configure the host language with `configure` as shown above.
 
+Galleries from one loaded copy of the package share the cursor and click handling.
+If article scopes overlap, the nearest matching container handles the click. For
+the same container, the first active registration handles it. Use one copy and
+module format for galleries on the same document. Separate ESM and CommonJS
+copies have independent listeners and cursor state.
+
 ```tsx
 import {Gallery} from '@diplodoc/components/gallery';
 

@@ -43,3 +43,66 @@ test('releases the zoom cursor when the last gallery stops handling the hovered 
     await expect(image).not.toHaveClass(marker);
     await expect(decorated).toHaveClass(marker);
 });
+
+test('opens one gallery for overlapping selectors and preserves keyboard and overlay clicks', async ({
+    page,
+}) => {
+    await page.goto(BASE_URL + '/iframe.html?id=pages-docpagegallery--cursor-lifecycle');
+    const article = page
+        .locator('.article')
+        .getByRole('img', {name: 'Article image', includeHidden: true});
+    const dialogs = page.getByRole('dialog', {includeHidden: true});
+    await page.getByRole('button', {name: 'Toggle second gallery'}).click();
+
+    // A broad article selector can include the portal where the modal is mounted.
+    await page.evaluate(() => document.body.classList.add('overlap'));
+    await article.evaluate((element) => {
+        element.parentElement?.addEventListener(
+            'click',
+            () => element.setAttribute('data-article-click', 'bubbled'),
+            {once: true},
+        );
+    });
+
+    await article.locator('rect').click();
+    await expect(article).toHaveAttribute('data-article-click', 'bubbled');
+    await expect(dialogs).toHaveCount(1);
+    await expect(dialogs).toContainText('Article image');
+
+    const enlarged = dialogs.locator('img').first();
+    await expect(enlarged).toBeVisible();
+    await enlarged.click();
+    await expect(dialogs).toHaveCount(1);
+
+    await page.keyboard.press('ArrowRight');
+    await expect(dialogs).toContainText('Decorated image');
+    await page.keyboard.press('Escape');
+    await expect(dialogs).toHaveCount(0);
+
+    // Keep the first InterfaceProvider disabled and use the other gallery on the same image.
+    await page.getByRole('button', {name: 'Toggle gallery', exact: true}).click();
+    await article.locator('rect').click();
+    await expect(dialogs).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(dialogs).toHaveCount(0);
+});
+
+test('picks the nearest matching article when gallery scopes are nested', async ({page}) => {
+    await page.goto(BASE_URL + '/iframe.html?id=pages-docpagegallery--cursor-lifecycle');
+    const nested = page.getByRole('img', {name: 'Nested image'}).locator('rect');
+    const dialogs = page.getByRole('dialog', {includeHidden: true});
+    await page.getByRole('button', {name: 'Toggle second gallery'}).click();
+    await nested.click();
+    await expect(dialogs).toHaveCount(1);
+    await expect(dialogs).toContainText('Nested image');
+    await page.keyboard.press('ArrowLeft');
+    await expect(dialogs).toContainText('Nested image');
+    await page.keyboard.press('Escape');
+    await expect(dialogs).toHaveCount(0);
+
+    await page.getByRole('button', {name: 'Toggle second gallery'}).click();
+    await nested.click();
+    await expect(dialogs).toHaveCount(1);
+    await page.keyboard.press('ArrowLeft');
+    await expect(dialogs).toContainText('Decorated image');
+});

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {access, readFile} from 'node:fs/promises';
+import {access, readFile, stat} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {before, test} from 'node:test';
 import {compileFunction} from 'node:vm';
@@ -29,7 +29,8 @@ test('the public type exports point to the built declarations', async () => {
     const manifest = require('../../package.json');
     for (const entry of ['.', './gallery']) {
         for (const target of Object.values(manifest.exports[entry])) {
-            await access(new URL(`../../${target.types}`, import.meta.url));
+            const declaration = await stat(new URL(`../../${target.types}`, import.meta.url));
+            assert.ok(declaration.isFile(), `Expected ${target.types} to be a declaration file.`);
         }
     }
 });

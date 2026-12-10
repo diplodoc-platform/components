@@ -1,5 +1,27 @@
 # История изменений
 
+## [6.2.0](https://github.com/diplodoc-platform/components/compare/v6.1.0...v6.2.0) (2026-12-10)
+
+
+### Features
+
+* **components:** expose the existing gallery for article bundles ([bd56899](https://github.com/diplodoc-platform/components/commit/bd56899b820273a650b40049cabd7924527dbfbf))
+* **gallery:** extract the shared media gallery package ([4130290](https://github.com/diplodoc-platform/components/commit/4130290bbc34fb29700e9bbee4f86fac62e8e607))
+
+
+### Bug Fixes
+
+* **components:** keep gallery exports compatible with React 18 hosts ([3e717e6](https://github.com/diplodoc-platform/components/commit/3e717e6cae80ffb5c32f5a3af493108ed51933f5))
+* **gallery:** invoke TypeScript without relying on PATH ([cfeffcb](https://github.com/diplodoc-platform/components/commit/cfeffcb0524bf0716a7c18987376a6dc6b8aa726))
+* **gallery:** make mapping and export assertions explicit ([1b1225b](https://github.com/diplodoc-platform/components/commit/1b1225ba998bdf38a4172d48ddb185e8c5a37920))
+* **gallery:** open overlapping article media once ([965f4fd](https://github.com/diplodoc-platform/components/commit/965f4fda672230538cbec5a69c49338c8da24c1f))
+* **gallery:** release the zoom cursor when its scope changes ([873c28f](https://github.com/diplodoc-platform/components/commit/873c28f6262850d8ae0fa28bd65db29e77de9e8d))
+
+
+### Reverts
+
+* **gallery:** keep the gallery in the components package ([ee7bc5f](https://github.com/diplodoc-platform/components/commit/ee7bc5f4f911948c6ffc2b6bdd5224d277f99149))
+
 ## [6.1.0](https://github.com/diplodoc-platform/components/compare/v6.0.0...v6.1.0) (2026-12-03)
 
 

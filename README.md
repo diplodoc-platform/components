@@ -89,6 +89,25 @@ import {Gallery} from '@diplodoc/components/gallery';
 <Gallery contentSelector=".article-body" />;
 ```
 
+### AI action in search suggestions
+
+Pass `onAiAction` to `SearchSuggest` to let readers ask about their current query.
+The action stays available while search results refresh. Selecting it calls
+`onAiAction` once with the current query, even if results arrive during the click.
+The suggestions close after selection. The query stays in the search field.
+
+### NeuroExpertModal on mobile
+
+On narrow screens and on phones rotated to landscape, the chat uses the layout
+width. Pinch to enlarge a phrase without changing its line breaks, then pan to
+reach the input or close button. The dialog adjusts its height when the on-screen
+keyboard opens, including while zoomed. Mobile Safari can return to 100% when
+you tap the input. You can pinch again while the keyboard is open.
+In landscape, the header and chat share
+one row only when the available height is short and the row is wide enough.
+If the keyboard and browser toolbars cover the entire page, dismiss the keyboard
+to see the chat again. The host can leave browser zoom enabled.
+
 ### Markdown controls
 
 `DocPage` supports independent visibility of the Markdown actions in its controls

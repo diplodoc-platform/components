@@ -43,10 +43,65 @@ type NeuroExpertDialogProps = Pick<NeuroExpertModalProps, 'open' | 'query' | 'on
     iframeSrc: string;
 };
 
+function useDialogViewport(open: boolean) {
+    const [container, setContainer] = useState<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        const viewport = container?.ownerDocument.defaultView?.visualViewport;
+        const overlay = container?.closest<HTMLElement>(`.${b('modal')}`);
+        if (!open || !viewport || !overlay) {
+            return undefined;
+        }
+
+        let layoutHeight: number | undefined;
+        let layoutWidth = 0;
+        const atNativeScale = () =>
+            viewport.scale === 1 && (!layoutWidth || Math.abs(viewport.width - layoutWidth) <= 1);
+        const syncKeyboardOffset = () => {
+            // At 100% Safari can pan to a focused field. During a pinch, leave
+            // this origin anchored so the browser can pan over the dialog.
+            if (atNativeScale()) {
+                overlay.style.setProperty('--dc-chat-viewport-top', `${viewport.offsetTop}px`);
+            }
+        };
+        const sync = () => {
+            const {height, width, scale} = viewport;
+            layoutWidth = overlay.ownerDocument.documentElement.clientWidth;
+            // Safari can publish the new visual dimensions with the previous scale.
+            // Both dimensions belong to the same frame, so use their ratio during zoom.
+            const zoom = width > 0 && layoutWidth > 0 ? layoutWidth / width : scale;
+            const nextHeight = Math.max(0, Math.round(height * zoom));
+            // Either reported dimension may be rounded by one visual CSS pixel.
+            const rounding = zoom * (1 + Math.max(0, height) / Math.max(1, width));
+            if (
+                atNativeScale() ||
+                layoutHeight === undefined ||
+                Math.abs(nextHeight - layoutHeight) > rounding
+            ) {
+                layoutHeight = nextHeight;
+                overlay.style.setProperty('--dc-chat-viewport-height', `${nextHeight}px`);
+            }
+            syncKeyboardOffset();
+        };
+        sync();
+        viewport.addEventListener('resize', sync);
+        viewport.addEventListener('scroll', syncKeyboardOffset);
+        return () => {
+            viewport.removeEventListener('resize', sync);
+            viewport.removeEventListener('scroll', syncKeyboardOffset);
+            overlay.style.removeProperty('--dc-chat-viewport-top');
+            overlay.style.removeProperty('--dc-chat-viewport-height');
+        };
+    }, [container, open]);
+
+    return setContainer;
+}
+
 const NeuroExpertDialog: FC<NeuroExpertDialogProps> = ({open, query, onClose, iframeSrc}) => {
     const analytics = useAnalytics();
     const [loaded, setLoaded] = useState<boolean>(false);
     const iframeRef = useRef<HTMLIFrameElement>(null);
+    const viewportRef = useDialogViewport(open);
 
     const trackAction = useCallback(
         (action: string) => {
@@ -114,12 +169,12 @@ const NeuroExpertDialog: FC<NeuroExpertDialogProps> = ({open, query, onClose, if
         >
             <Dialog.Header className={b('header')} caption={<HeaderCaption />} />
             <Dialog.Body className={b('body')}>
-                <div className={b('container')}>
+                <div className={b('container')} ref={viewportRef}>
                     <iframe
                         ref={iframeRef}
                         src={iframeSrc}
                         allow="clipboard-write"
-                        style={{width: '100%', height: '100%', border: 'none'}}
+                        className={b('iframe')}
                     />
                 </div>
                 {!loaded && (

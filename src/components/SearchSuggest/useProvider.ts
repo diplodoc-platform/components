@@ -1,7 +1,7 @@
 import type {ISearchProvider, ISearchResult, TFunction} from '../../models';
 import type {SearchGroup, SearchSuggestItem} from './types';
 
-import {useCallback, useMemo, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import debounce from 'lodash/debounce';
 
 import {useTranslation} from '../../hooks';
@@ -11,7 +11,6 @@ import {SuggestItemType} from './types';
 type Link = (query: string) => string | null;
 type Zalgo<T> = Promise<T> | T;
 type Items = Zalgo<SearchSuggestItem[] | null>;
-type Request = (query: string) => () => void;
 type UseProviderOptions = {
     withAllResults?: boolean;
 };
@@ -20,11 +19,12 @@ const cache = new Map<string, SearchSuggestItem[]>();
 
 export function useProvider(
     provider: ISearchProvider,
+    query: string,
     options: UseProviderOptions = {},
-): [Items, Request] {
+): Items {
     const {withAllResults = true} = options;
     const wait = useRef<Zalgo<SearchSuggestItem[] | null>>(null);
-    const [items, setItems] = useState<Zalgo<SearchSuggestItem[] | null>>(null);
+    const [result, setResult] = useState<{query: string; items: Items}>({query: '', items: null});
     const {t} = useTranslation('search-suggest');
 
     const suggest = useMemo(
@@ -57,37 +57,32 @@ export function useProvider(
                     }
                 })());
 
-                setItems(promise);
+                setResult({query, items: promise});
 
                 promise.then((items) => {
                     if (wait.current === promise) {
-                        setItems(items);
+                        setResult({query, items});
                     }
                 });
             }, 300),
-        [t, provider, wait, setItems, withAllResults],
+        [t, provider, withAllResults],
     );
 
-    const request = useCallback(
-        (query: string) => {
-            const cacheKey = `${withAllResults ? 'all' : 'items'}:${query}`;
+    useEffect(() => {
+        const cacheKey = `${withAllResults ? 'all' : 'items'}:${query}`;
+        const cached = cache.get(cacheKey);
+        wait.current = null;
 
-            if (!query) {
-                wait.current = null;
-                setItems(null);
-            } else if (cache.has(cacheKey)) {
-                wait.current = null;
-                setItems(cache.get(cacheKey) as SearchSuggestItem[]);
-            } else {
-                suggest(query);
-            }
+        if (!query || cached) {
+            setResult({query, items: cached ?? null});
+        } else {
+            suggest(query);
+        }
 
-            return suggest.cancel;
-        },
-        [suggest, setItems, withAllResults],
-    );
+        return suggest.cancel;
+    }, [query, suggest, withAllResults]);
 
-    return [items, request];
+    return result.query === query ? result.items : null;
 }
 
 function format(

@@ -24,7 +24,7 @@ import {SuggestItemType} from './types';
 import {useAiActionItem} from './useAiAction';
 import {SearchInput} from './SearchInput';
 import {Suggest} from './Suggest';
-import {SuggestItem} from './SuggestItem';
+import {renderSuggestItem} from './SuggestItem';
 import {useFocus} from './useFocus';
 import './index.scss';
 
@@ -109,12 +109,24 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
     const id = useMemo(uniqueId, []);
     const [query, setQuery] = useState('');
     const [active, setActive] = useState<undefined | number>(undefined);
-    const [focused, setFocused, handlers] = useFocus(props);
+    const [focused, setFocused, handlers, onActionPointerDown] = useFocus(props);
     const [box, watch] = useVirtualElementRef(input.current);
 
+    const renderItem = useCallback(
+        (item: SearchSuggestItem) => renderSuggestItem(item, onActionPointerDown),
+        [onActionPointerDown],
+    );
+
+    const selectAi = useCallback(
+        (value: string) => {
+            setFocused(false);
+            onAiAction?.(value);
+        },
+        [onAiAction, setFocused],
+    );
     const aiActionItem = useAiActionItem({
         query,
-        onAiAction,
+        onAiAction: onAiAction && selectAi,
     });
 
     const submitItem = useCallback(
@@ -130,6 +142,20 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
     const page = provider.link(query);
     const onKeyDown = useCallback(
         (event: KeyboardEvent<HTMLElement>) => {
+            if (event.key === 'Enter' && event.nativeEvent.isComposing) {
+                return;
+            }
+            // Focus and popup mounting can finish after a quick Enter on the input.
+            if (
+                event.key === 'Enter' &&
+                focusFirstSearchResult &&
+                aiActionItem &&
+                !suggest.current
+            ) {
+                event.preventDefault();
+                aiActionItem.onClick();
+                return;
+            }
             if (
                 event.key === 'Enter' &&
                 withAllResults &&
@@ -142,7 +168,7 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
                 suggest.current.onKeyDown(event);
             }
         },
-        [suggest, active, submitItem, page, withAllResults, focusFirstSearchResult],
+        [suggest, active, submitItem, page, withAllResults, focusFirstSearchResult, aiActionItem],
     );
 
     const open = useCallback(() => {
@@ -236,6 +262,7 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
             {input.current && (
                 <Popup
                     open={Boolean(query && focused)}
+                    returnFocus={false}
                     onOpenChange={(open, _event, reason) => {
                         if (!open && reason === 'outside-press') {
                             onOutsideClick();
@@ -255,7 +282,7 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
                         provider={provider}
                         withAllResults={withAllResults}
                         activeItemIndex={focusFirstSearchResult ? (active ?? 0) : active}
-                        renderItem={SuggestItem}
+                        renderItem={renderItem}
                         onItemClick={onSubmit}
                         onChangeActive={setActive}
                         emptyState={emptyState}

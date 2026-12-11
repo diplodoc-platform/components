@@ -3,7 +3,7 @@ import type {WithRouterProps} from '../../hoc/withRouter';
 import type {WithLangProps} from '../../hoc/withLang';
 
 import React from 'react';
-import {Helmet} from 'react-helmet';
+import {Helmet} from 'react-helmet-async';
 
 import {SocialSharingMeta} from '../SocialSharingMeta';
 import withRouter from '../../hoc/withRouter';

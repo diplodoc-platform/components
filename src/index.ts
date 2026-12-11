@@ -13,6 +13,7 @@ export * from './components/DocPageTitle';
 export * from './components/HTML';
 export * from './components/Mark';
 export * from './components/Meta';
+export {Helmet, HelmetProvider} from 'react-helmet-async';
 export * from './components/MiniToc';
 export * from './components/SubNavigation';
 export * from './components/ShareButton';

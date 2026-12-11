@@ -18,7 +18,9 @@
 
 `npm i @diplodoc/components`
 
-Components 6 uses Gravity UI UIKit 8 and Page Constructor 9 and requires React 18. The development setup uses React 18.3.1.
+Components uses Gravity UI UIKit 8. React 18 applications can use Page Constructor
+9.1 or 10. React 19 applications need a Page Constructor release with a
+React 19-compatible dependency tree. This has been tested with the 10.0.0 candidate. The development setup uses React 18.3.1.
 
 ## Usage
 
@@ -67,6 +69,14 @@ Append css
 /*In most cases append transform styles*/
 @import '@diplodoc/transform/dist/css/yfm.css';
 ```
+
+### Document metadata
+
+Wrap trees using `Meta` or `SocialSharingMeta` in `HelmetProvider` from
+`@diplodoc/components`. Use `Helmet` from the same package for other document
+head entries. For SSR, pass a fresh `context` to each provider and read
+`context.helmet` after rendering. This replaces the global `Helmet.renderStatic()`
+collector used by Components 6.
 
 ### Gallery
 

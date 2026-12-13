@@ -122,7 +122,7 @@ jobs:
 
       - name: Publish stable to npm
         if: (github.event_name == 'release' && github.event.release.draft == false) || (github.event_name == 'workflow_dispatch' && inputs.release_type == 'stable')
-        run: npm publish --provenance --access public
+        run: npm publish --tag major5 --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 

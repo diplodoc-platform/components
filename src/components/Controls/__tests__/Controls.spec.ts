@@ -12,6 +12,7 @@ test.describe('Controls test', () => {
         const markdown = '# Markdown companion';
         const markdownUrl = '/docs/overview/index.md';
 
+        await page.setViewportSize({width: 1600, height: 720});
         await page.route(
             (url) => url.pathname === markdownUrl,
             async (route) => {
@@ -63,10 +64,21 @@ test.describe('Controls test', () => {
             )
             .toBe(markdownUrl);
 
+        await expect(copyAction).toBeHidden();
+        await page.evaluate(() => window.scrollTo({top: 120, behavior: 'instant'}));
+        const scroll = await page.evaluate(() => window.scrollY);
+        expect(scroll).toBeGreaterThan(0);
+
         await markdownMenu.click();
         await expect(copyAction).toBeVisible();
 
-        const scroll = await page.evaluate(() => window.scrollY);
+        // Exercise the scroll that can occur when a click retries during popup animation.
+        await copyAction.evaluate((item) =>
+            item.scrollIntoView({block: 'start', behavior: 'instant'}),
+        );
+        expect(await page.evaluate(() => window.scrollY)).toBe(scroll);
+
+        await page.clock.install();
         await copyAction.click();
         await expect
             .poll(() =>
@@ -77,6 +89,7 @@ test.describe('Controls test', () => {
             .toBe(markdown);
 
         await expect(copyAction).toHaveClass(/dc-markdown-control__copy_success/);
+        await page.clock.fastForward(2000);
         await expect(copyAction).toHaveClass(/dc-markdown-control__copy_idle/);
         expect(await page.evaluate(() => window.scrollY)).toBe(scroll);
 

@@ -8,6 +8,7 @@ import block from 'bem-cn-lite';
 import {CommonAnalyticsEvent, useAnalytics} from '../../shared/libs/analytics';
 import {AiIcon} from '../SearchSuggest';
 
+import {MOBILE_DIALOG, getDialogViewport, isUsableDialogHeight} from './utils/dialogViewport';
 import './NeuroExpertModal.scss';
 
 const b = block('dc-neuro-expert-modal');
@@ -43,10 +44,84 @@ type NeuroExpertDialogProps = Pick<NeuroExpertModalProps, 'open' | 'query' | 'on
     iframeSrc: string;
 };
 
+function watchViewport(overlay: HTMLElement, viewport: VisualViewport) {
+    const frame = overlay.querySelector('iframe');
+    let layout: ReturnType<typeof getDialogViewport> | undefined;
+    let rendered: Pick<NonNullable<typeof layout>, 'height' | 'top'> | undefined;
+    let layoutWidth = 0;
+
+    function clear() {
+        overlay.style.removeProperty('--dc-chat-viewport-top');
+        overlay.style.removeProperty('--dc-chat-viewport-height');
+        rendered = undefined;
+    }
+
+    function sync() {
+        const editing = frame === overlay.ownerDocument.activeElement;
+        const next = getDialogViewport(viewport, layoutWidth, layout, editing);
+        layout = next;
+        if (!isUsableDialogHeight(next)) {
+            // Fall back to the CSS layout height rather than an empty dialog.
+            clear();
+            return;
+        }
+        if (next.height !== rendered?.height) {
+            overlay.style.setProperty('--dc-chat-viewport-height', `${next.height}px`);
+        }
+        if (next.top !== rendered?.top) {
+            overlay.style.setProperty('--dc-chat-viewport-top', `${next.top}px`);
+        }
+        rendered = {height: next.height, top: next.top};
+    }
+
+    function resize() {
+        layoutWidth = overlay.ownerDocument.documentElement.clientWidth;
+        sync();
+    }
+
+    resize();
+    viewport.addEventListener('resize', resize);
+    viewport.addEventListener('scroll', sync);
+    return () => {
+        viewport.removeEventListener('resize', resize);
+        viewport.removeEventListener('scroll', sync);
+        clear();
+    };
+}
+
+function useDialogViewport(open: boolean) {
+    const [container, setContainer] = useState<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        const view = container?.ownerDocument.defaultView;
+        const viewport = view?.visualViewport;
+        const overlay = container?.closest<HTMLElement>(`.${b('modal')}`);
+        if (!open || !view || !viewport || !overlay) {
+            return undefined;
+        }
+
+        const mobile = view.matchMedia(MOBILE_DIALOG);
+        let stop: (() => void) | undefined;
+        const update = () => {
+            stop?.();
+            stop = mobile.matches ? watchViewport(overlay, viewport) : undefined;
+        };
+        update();
+        mobile.addEventListener('change', update);
+        return () => {
+            mobile.removeEventListener('change', update);
+            stop?.();
+        };
+    }, [container, open]);
+
+    return setContainer;
+}
+
 const NeuroExpertDialog: FC<NeuroExpertDialogProps> = ({open, query, onClose, iframeSrc}) => {
     const analytics = useAnalytics();
     const [loaded, setLoaded] = useState<boolean>(false);
     const iframeRef = useRef<HTMLIFrameElement>(null);
+    const viewportRef = useDialogViewport(open);
 
     const trackAction = useCallback(
         (action: string) => {
@@ -114,12 +189,12 @@ const NeuroExpertDialog: FC<NeuroExpertDialogProps> = ({open, query, onClose, if
         >
             <Dialog.Header className={b('header')} caption={<HeaderCaption />} />
             <Dialog.Body className={b('body')}>
-                <div className={b('container')}>
+                <div className={b('container')} ref={viewportRef}>
                     <iframe
                         ref={iframeRef}
                         src={iframeSrc}
                         allow="clipboard-write"
-                        style={{width: '100%', height: '100%', border: 'none'}}
+                        className={b('iframe')}
                     />
                 </div>
                 {!loaded && (

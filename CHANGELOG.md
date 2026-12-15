@@ -1,5 +1,14 @@
 # История изменений
 
+## [5.24.8](https://github.com/diplodoc-platform/components/compare/v5.24.7...792ff65ff5b1ccd4d268f3f1ad1004cd0324dc0a) (2026-12-15)
+
+
+### Bug Fixes
+
+* **UpdatedAtDate:** show the same Moscow calendar day for `YYYY-MM-DD` dates in every time zone ([#828](https://github.com/diplodoc-platform/components/pull/828)) ([ffc8661](https://github.com/diplodoc-platform/components/commit/ffc86619b95261d3464cf338b848c9ce1caa8fa4))
+* **SearchSuggest:** preserve the selected action while suggestions refresh and clear the selection when the list closes ([#842](https://github.com/diplodoc-platform/components/pull/842)) ([792ff65](https://github.com/diplodoc-platform/components/commit/792ff65ff5b1ccd4d268f3f1ad1004cd0324dc0a))
+* **NeuroExpertModal:** fit the mobile chat to the visible area when the keyboard opens and preserve its width during zoom ([#842](https://github.com/diplodoc-platform/components/pull/842)) ([792ff65](https://github.com/diplodoc-platform/components/commit/792ff65ff5b1ccd4d268f3f1ad1004cd0324dc0a))
+
 ## [5.24.7](https://github.com/diplodoc-platform/components/compare/v5.24.6...v5.24.7) (2026-11-30)
 
 

@@ -12,7 +12,7 @@ import './index.scss';
 
 const b = block('header');
 
-const SearchSuggestDemo = () => {
+const SearchSuggestDemo = ({focusFirstSearchResult}: {focusFirstSearchResult: boolean}) => {
     const provider: ISearchProvider = {
         init() {},
 
@@ -38,6 +38,7 @@ const SearchSuggestDemo = () => {
         <FakeHeader className={b(null, className)}>
             <Component
                 provider={provider}
+                focusFirstSearchResult={focusFirstSearchResult}
                 onFocus={() => setSearch(true)}
                 onBlur={() => setSearch(false)}
             />
@@ -50,4 +51,6 @@ export default {
     component: SearchSuggestDemo,
 };
 
-export const SearchSuggest = {};
+export const SearchSuggest = {
+    args: {focusFirstSearchResult: false},
+};

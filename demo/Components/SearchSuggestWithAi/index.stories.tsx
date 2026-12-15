@@ -1,6 +1,6 @@
-import type {ISearchProvider, ISearchResultWithLink} from '@diplodoc/components';
+import type {ISearchProvider, ISearchResultWithLink, SearchSuggestApi} from '@diplodoc/components';
 
-import {useState} from 'react';
+import {useRef, useState} from 'react';
 import block from 'bem-cn-lite';
 import {ArrowUpRightFromSquare} from '@gravity-ui/icons';
 import {Icon, Text} from '@gravity-ui/uikit';
@@ -21,7 +21,8 @@ const PageIcon = () => {
     );
 };
 
-const SearchSuggestDemo = () => {
+const SearchSuggestDemo = ({showControls}: {showControls?: boolean}) => {
+    const api = useRef<SearchSuggestApi>(null);
     const ENTER_HINT = (
         <Text variant="body-short" color="secondary">
             ENTER
@@ -57,9 +58,25 @@ const SearchSuggestDemo = () => {
 
     return (
         <FakeHeader className={b(null, className)}>
+            {showControls && (
+                <>
+                    <button type="button" onClick={() => api.current?.open()}>
+                        Open suggestions
+                    </button>
+                    <button type="button" onClick={() => api.current?.close()}>
+                        Close suggestions
+                    </button>
+                </>
+            )}
             <Component
+                ref={api}
                 provider={provider}
-                onFocus={() => setSearch(true)}
+                onFocus={() => {
+                    setSearch(true);
+                    // Simulates a host that echoes focus back into the API. SearchSuggest
+                    // ignores open() during this notification, so it cannot undo Escape.
+                    api.current?.open();
+                }}
                 onBlur={() => setSearch(false)}
                 onAiAction={(query: string) => alert(`AI: ${query}`)}
                 startContent={<AiIcon />}
@@ -82,4 +99,6 @@ export default {
     component: SearchSuggestDemo,
 };
 
-export const SearchSuggestWithAi = {};
+export const SearchSuggestWithAi = {
+    args: {showControls: false},
+};

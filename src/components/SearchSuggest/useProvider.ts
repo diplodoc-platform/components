@@ -1,7 +1,7 @@
 import type {ISearchProvider, ISearchResult, TFunction} from '../../models';
 import type {SearchGroup, SearchSuggestItem} from './types';
 
-import {useCallback, useMemo, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import debounce from 'lodash/debounce';
 
 import {useTranslation} from '../../hooks';
@@ -11,7 +11,6 @@ import {SuggestItemType} from './types';
 type Link = (query: string) => string | null;
 type Zalgo<T> = Promise<T> | T;
 type Items = Zalgo<SearchSuggestItem[] | null>;
-type Request = (query: string) => () => void;
 type UseProviderOptions = {
     withAllResults?: boolean;
 };
@@ -20,17 +19,21 @@ const cache = new Map<string, SearchSuggestItem[]>();
 
 export function useProvider(
     provider: ISearchProvider,
+    query: string,
     options: UseProviderOptions = {},
-): [Items, Request] {
+): Items {
     const {withAllResults = true} = options;
     const wait = useRef<Zalgo<SearchSuggestItem[] | null>>(null);
-    const [items, setItems] = useState<Zalgo<SearchSuggestItem[] | null>>(null);
+    const [result, setResult] = useState<{key: string; items: Items}>();
+    const cacheKey = `${withAllResults ? 'all' : 'items'}:${query}`;
+    // Read the module-level cache only when the key changes. Results fetched for the
+    // current key arrive through `result`, so a later cache write needs no re-render.
+    const cached = useMemo(() => cache.get(cacheKey), [cacheKey]);
     const {t} = useTranslation('search-suggest');
 
     const suggest = useMemo(
         () =>
-            debounce((query: string) => {
-                const cacheKey = `${withAllResults ? 'all' : 'items'}:${query}`;
+            debounce((query: string, key: string) => {
                 const promise = (wait.current = (async () => {
                     try {
                         const data = await provider.suggest(query);
@@ -42,8 +45,8 @@ export function useProvider(
                             withAllResults,
                         );
 
-                        cache.set(cacheKey, items);
-                        setTimeout(() => cache.delete(cacheKey), 30000);
+                        cache.set(key, items);
+                        setTimeout(() => cache.delete(key), 30000);
 
                         return items;
                     } catch {
@@ -57,37 +60,30 @@ export function useProvider(
                     }
                 })());
 
-                setItems(promise);
+                setResult({key, items: promise});
 
                 promise.then((items) => {
                     if (wait.current === promise) {
-                        setItems(items);
+                        setResult({key, items});
                     }
                 });
             }, 300),
-        [t, provider, wait, setItems, withAllResults],
+        [t, provider, withAllResults],
     );
 
-    const request = useCallback(
-        (query: string) => {
-            const cacheKey = `${withAllResults ? 'all' : 'items'}:${query}`;
+    useEffect(() => {
+        wait.current = null;
 
-            if (!query) {
-                wait.current = null;
-                setItems(null);
-            } else if (cache.has(cacheKey)) {
-                wait.current = null;
-                setItems(cache.get(cacheKey) as SearchSuggestItem[]);
-            } else {
-                suggest(query);
-            }
+        if (query && !cached) {
+            suggest(query, cacheKey);
+        } else {
+            setResult(undefined);
+        }
 
-            return suggest.cancel;
-        },
-        [suggest, setItems, withAllResults],
-    );
+        return suggest.cancel;
+    }, [query, suggest, cacheKey, cached]);
 
-    return [items, request];
+    return cached ?? (result?.key === cacheKey ? result.items : null);
 }
 
 function format(

@@ -12,7 +12,7 @@ test.describe('Controls test', () => {
         const markdown = '# Markdown companion';
         const markdownUrl = '/docs/overview/index.md';
 
-        await page.setViewportSize({width: 1600, height: 720});
+        await page.setViewportSize({width: 1194, height: 834});
         await page.route(
             (url) => url.pathname === markdownUrl,
             async (route) => {
@@ -45,7 +45,7 @@ test.describe('Controls test', () => {
         const controls = page.locator('.dc-controls');
         const markdownMenu = controls.getByRole('button', {name: 'Markdown actions'});
 
-        await expect(markdownMenu).toHaveCount(1);
+        await expect(markdownMenu).toBeInViewport({ratio: 1});
         await markdownMenu.click();
 
         const copyAction = page.getByRole('menuitem', {name: 'Copy as Markdown'});

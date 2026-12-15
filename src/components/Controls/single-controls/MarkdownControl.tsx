@@ -182,8 +182,8 @@ const MarkdownControl: React.FC<MarkdownControlProps> = ({
                 'aria-label': t('markdown-actions'),
                 view: 'flat-secondary',
             }}
-            // Match the fixed toolbar so scrolling an item into view doesn't scroll
-            // the document and trigger DropdownMenu's scroll-to-dismiss handler.
+            // In DocPage's fixed toolbar, scrolling a menu item into view can otherwise
+            // scroll the document and trigger DropdownMenu's scroll-to-dismiss handler.
             popupProps={{strategy: 'fixed', placement: ['bottom-end', 'top-end']}}
         />
     );

@@ -8,6 +8,36 @@ test.beforeEach(async ({page}) => {
 });
 
 test.describe('Controls test', () => {
+    test('keeps the document toolbar beside the article in one row', async ({page}) => {
+        const toolbar = page.locator('.dc-doc-page__controls > .dc-controls');
+        const article = page.locator('.dc-doc-page__content');
+
+        for (const dir of ['ltr', 'rtl']) {
+            await page.evaluate((direction) => {
+                document.documentElement.dir = direction;
+                window.scrollTo({top: 450, behavior: 'instant'});
+            }, dir);
+
+            for (const width of [1024, 1194, 1280]) {
+                await page.setViewportSize({width, height: 834});
+                await expect(toolbar).toBeInViewport({ratio: 1});
+
+                const content = await article.evaluate((element) =>
+                    element.getBoundingClientRect(),
+                );
+                const bar = await toolbar.evaluate((element) => element.getBoundingClientRect());
+
+                expect(bar.height).toBeLessThanOrEqual(40);
+
+                if (dir === 'rtl') {
+                    expect(bar.right).toBeLessThanOrEqual(content.left);
+                } else {
+                    expect(bar.left).toBeGreaterThanOrEqual(content.right);
+                }
+            }
+        }
+    });
+
     test('Markdown actions are rendered in controls', async ({page}) => {
         const markdown = '# Markdown companion';
         const markdownUrl = '/docs/overview/index.md';

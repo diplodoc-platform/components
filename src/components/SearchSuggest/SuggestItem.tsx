@@ -1,5 +1,5 @@
 import type {SearchSuggestActionItem, SearchSuggestItem} from './types';
-import type {FC, PropsWithChildren} from 'react';
+import type {FC, PointerEventHandler, PropsWithChildren} from 'react';
 
 import React from 'react';
 import {ChevronRight} from '@gravity-ui/icons';
@@ -34,14 +34,17 @@ const SuggestItemContentWrapper: FC<SuggestItemContentWrapperProps> = ({item, ch
 
 type ActionProps = {
     item: SearchSuggestActionItem;
+    onPointerDown?: PointerEventHandler;
 };
 
-export const Action: React.FC<ActionProps> = ({item}) => {
+export const Action: React.FC<ActionProps> = ({item, onPointerDown}) => {
     return (
         <Link
             className={b('item', {type: item.type})}
             view={'primary'}
             href="#"
+            tabIndex={-1}
+            onPointerDown={onPointerDown}
             onClick={(event) => {
                 event.preventDefault();
                 item.onClick();
@@ -55,15 +58,24 @@ export const Action: React.FC<ActionProps> = ({item}) => {
     );
 };
 
-export const SuggestItem = (item: SearchSuggestItem) => {
+export const renderSuggestItem = (
+    item: SearchSuggestItem,
+    onItemPointerDown?: PointerEventHandler,
+) => {
     switch (item.type) {
         case SuggestItemType.Delimiter:
             return <BasicSuggestItem item={item}>{null}</BasicSuggestItem>;
         case SuggestItemType.Action:
-            return <Action item={item} />;
+            return <Action item={item} onPointerDown={onItemPointerDown} />;
         case SuggestItemType.Link:
             return (
-                <Link className={b('item', {type: item.type})} view={'primary'} href={item.link}>
+                <Link
+                    className={b('item', {type: item.type})}
+                    view={'primary'}
+                    href={item.link}
+                    tabIndex={-1}
+                    onPointerDown={onItemPointerDown}
+                >
                     <SuggestItemContentWrapper item={item}>
                         <span>{item.title}</span>
                         <ChevronRight width={13} height={13} viewBox={'0 0 13 13'} />
@@ -72,7 +84,13 @@ export const SuggestItem = (item: SearchSuggestItem) => {
             );
         case SuggestItemType.Page:
             return (
-                <Link className={b('item', {type: item.type})} view={'primary'} href={item.link}>
+                <Link
+                    className={b('item', {type: item.type})}
+                    view={'primary'}
+                    href={item.link}
+                    tabIndex={-1}
+                    onPointerDown={onItemPointerDown}
+                >
                     <SuggestItemContentWrapper item={item}>
                         <HTML className={b('item-title')}>{item.title}</HTML>
                         <HTML className={b('item-description')}>{item.description}</HTML>

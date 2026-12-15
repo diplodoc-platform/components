@@ -66,6 +66,41 @@ Append css
 @import '@doc-tools/transform/dist/css/yfm.css';
 ```
 
+### AI action in search suggestions
+
+Pass `onAiAction` to `SearchSuggest` to let readers ask about their current query.
+The action stays available while search results refresh. Selecting it calls
+`onAiAction` once with the current query, even if results arrive during the click.
+The suggestions close after selection. The query stays in the search field.
+The host can move focus to its chat dialog in the action handler.
+
+With `focusFirstSearchResult` enabled, Enter selects the first suggestion by
+default. If you also pass `onAiAction`, this is the AI action. Moving the pointer
+off the list, changing the query or returning to the field after the list closes
+restores the default selection. Use the arrow keys to select an article.
+
+Escape dismisses the suggestions and keeps focus in the field. Type or press
+Arrow Down to reopen them. Enter cannot select a hidden suggestion or send a
+dismissed question to AI. With the default search settings, Enter still opens
+the full results page if the provider supplies a link for the query.
+
+Call `open()` on the component ref to show suggestions for the retained query
+after Escape or AI selection. `open()` is ignored when called synchronously
+from the `onFocus` callback, so a host that echoes focus cannot undo Escape.
+If the host calls `close()` while the field still has focus, typing or
+pressing Arrow Down shows suggestions again.
+
+### NeuroExpertModal on mobile
+
+Leave browser zoom enabled. Pinch to magnify the chat and pan to reach its
+edges. The dialog keeps its width so that text stays on the same lines.
+When the on-screen keyboard opens, the dialog adjusts to the visible area.
+
+If the visible area is shorter than the close button, the dialog keeps the
+full layout height. In Safari on iOS, the keyboard may still cover the chat
+controls in landscape. Dismiss the keyboard or rotate back to portrait to
+reach them.
+
 ## Development
 
 To build the project correctly you need to install `python@2`.

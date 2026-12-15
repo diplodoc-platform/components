@@ -3,7 +3,7 @@ import type {ISearchProvider} from '../../models';
 import type {SearchSuggestActionItem, SearchSuggestItem} from './types';
 import type {ListItemData} from '@gravity-ui/uikit';
 
-import {forwardRef, memo, useEffect} from 'react';
+import {forwardRef, memo} from 'react';
 import {List, Loader} from '@gravity-ui/uikit';
 import block from 'bem-cn-lite';
 import pick from 'lodash/pick';
@@ -48,6 +48,7 @@ type SuggestListProps = {
     ) => boolean | void;
     onChangeActive: (index?: number) => void;
     activeItemIndex?: number;
+    deactivateOnLeave: boolean;
 };
 
 const SuggestList = memo(
@@ -67,6 +68,7 @@ const SuggestList = memo(
                 onItemClick={onItemClick}
                 onChangeActive={onChangeActive}
                 activeItemIndex={activeItemIndex}
+                deactivateOnLeave={props.deactivateOnLeave}
             />
         );
     }),
@@ -86,17 +88,9 @@ type SuggestProps = {
 export const Suggest = memo(
     forwardRef<List<SearchSuggestItem>, SuggestProps>((props, ref) => {
         const {query, provider, withAllResults = true, emptyState, prependItems} = props;
-        const [items, suggest] = useProvider(provider, {withAllResults});
-
-        useEffect(() => suggest(query), [query, suggest]);
-
-        if (!items) {
-            return null;
-        }
-
-        if (items instanceof Promise) {
-            return <SuggestLoader />;
-        }
+        const items = useProvider(provider, query, {withAllResults});
+        const searchResults = Array.isArray(items) ? items : [];
+        const results = prependItems ? [...prependItems, ...searchResults] : searchResults;
 
         const listProps = pick(props, [
             'id',
@@ -104,20 +98,19 @@ export const Suggest = memo(
             'onItemClick',
             'onChangeActive',
             'activeItemIndex',
+            'deactivateOnLeave',
         ]);
 
-        if (Array.isArray(items) && !items.length) {
-            return (
-                <>
-                    {prependItems && <SuggestList ref={ref} items={prependItems} {...listProps} />}
+        // A pressed action must keep its DOM node while the provider refreshes the other rows.
+        return (
+            <>
+                {results.length > 0 && <SuggestList ref={ref} items={results} {...listProps} />}
+                {query && !Array.isArray(items) && <SuggestLoader />}
+                {Array.isArray(items) && !items.length && (
                     <SuggestEmpty query={query} emptyState={emptyState} />
-                </>
-            );
-        }
-
-        const allItems = prependItems?.length ? [...prependItems, ...items] : items;
-
-        return <SuggestList ref={ref} items={allItems} {...listProps} />;
+                )}
+            </>
+        );
     }),
 );
 

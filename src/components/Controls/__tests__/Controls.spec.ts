@@ -64,6 +64,9 @@ test.describe('Controls test', () => {
             .toBe(markdownUrl);
 
         await markdownMenu.click();
+        await expect(copyAction).toBeVisible();
+
+        const scroll = await page.evaluate(() => window.scrollY);
         await copyAction.click();
         await expect
             .poll(() =>
@@ -72,6 +75,13 @@ test.describe('Controls test', () => {
                 ),
             )
             .toBe(markdown);
+
+        await expect(copyAction).toHaveClass(/dc-markdown-control__copy_success/);
+        await expect(copyAction).toHaveClass(/dc-markdown-control__copy_idle/);
+        expect(await page.evaluate(() => window.scrollY)).toBe(scroll);
+
+        await page.keyboard.press('Escape');
+        await expect(copyAction).toBeHidden();
     });
 
     test('Markdown actions are hidden everywhere in none mode', async ({page}) => {

@@ -182,8 +182,8 @@ const MarkdownControl: React.FC<MarkdownControlProps> = ({
                 'aria-label': t('markdown-actions'),
                 view: 'flat-secondary',
             }}
-            // Keep focus within the viewport when the copy item changes state.
-            // A document scroll would dismiss the menu before the confirmation clears.
+            // Match the fixed toolbar so scrolling an item into view doesn't scroll
+            // the document and trigger DropdownMenu's scroll-to-dismiss handler.
             popupProps={{strategy: 'fixed', placement: ['bottom-end', 'top-end']}}
         />
     );

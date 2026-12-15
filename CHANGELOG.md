@@ -1,5 +1,15 @@
 # История изменений
 
+## [6.2.1](https://github.com/diplodoc-platform/components/compare/v6.2.0...v6.2.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **controls:** keep document actions in one row beside the article ([e94f7f3](https://github.com/diplodoc-platform/components/commit/e94f7f3c04af5ad8a34871294e2bc1c0351accdc))
+* **controls:** keep document actions within the viewport on narrow desktops ([58afbf5](https://github.com/diplodoc-platform/components/commit/58afbf5e785e851792ccc3ecd6dbf187285b6fab))
+* **controls:** keep the Markdown copy menu open without scrolling ([195c94b](https://github.com/diplodoc-platform/components/commit/195c94bc8ba9decb6844c089dc36aeb67d85f343))
+* **controls:** preserve RTL toolbar offsets in the published CSS ([09034c0](https://github.com/diplodoc-platform/components/commit/09034c04626f93ce55fc75d5057717022cae6574))
+
 ## [6.2.0](https://github.com/diplodoc-platform/components/compare/v6.1.0...v6.2.0) (2026-12-14)
 
 

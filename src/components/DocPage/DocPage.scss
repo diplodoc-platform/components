@@ -105,21 +105,32 @@
                 display: grid;
                 grid-auto-flow: column;
                 grid-auto-columns: minmax(0, max-content);
-                margin-inline-end: 8px;
+                margin-right: 8px;
 
                 // The aside loses 24px below 1280px. Use the article's 36px gutter.
                 @media (max-width: 1279px) {
-                    margin-inline-start: -24px;
+                    margin-left: -24px;
                 }
 
                 > .dc-controls__control {
-                    min-inline-size: 0;
-                    max-inline-size: 100%;
+                    min-width: 0;
+                    max-width: 100%;
                 }
 
-                > .dc-controls__control:not(:last-child),
-                > .dc-controls__divider {
-                    margin-inline: 0 4px;
+                // PostCSS resolves logical margins to LTR when building the package.
+                [dir='rtl'] & {
+                    margin-right: 0;
+                    margin-left: 8px;
+
+                    @media (max-width: 1279px) {
+                        margin-right: -24px;
+                    }
+
+                    > .dc-controls__control:not(:last-child),
+                    > .dc-controls__divider {
+                        margin-right: 0;
+                        margin-left: 4px;
+                    }
                 }
             }
 

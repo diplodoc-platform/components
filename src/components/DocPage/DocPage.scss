@@ -102,8 +102,25 @@
 
         @media (min-width: map.get(variables.$screenBreakpoints, 'md')) {
             &:not(&_vertical) > .dc-controls {
-                flex-wrap: wrap;
+                display: grid;
+                grid-auto-flow: column;
+                grid-auto-columns: minmax(0, max-content);
                 margin-inline-end: 8px;
+
+                // The aside loses 24px below 1280px. Use the article's 36px gutter.
+                @media (max-width: 1279px) {
+                    margin-inline-start: -24px;
+                }
+
+                > .dc-controls__control {
+                    min-inline-size: 0;
+                    max-inline-size: 100%;
+                }
+
+                > .dc-controls__control:not(:last-child),
+                > .dc-controls__divider {
+                    margin-inline: 0 4px;
+                }
             }
 
             &_vertical {

@@ -7,6 +7,9 @@ test.beforeEach(async ({page}) => {
 });
 
 test('Control test', async ({page}) => {
+    // Capture the tooltip with the toolbar at its natural spacing.
+    await page.setViewportSize({width: 1440, height: 720});
+
     const controls = page.locator('.dc-doc-page__controls');
     const control = controls.locator('button').nth(3);
 

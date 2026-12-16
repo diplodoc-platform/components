@@ -1,5 +1,12 @@
 # История изменений
 
+## [6.2.2](https://github.com/diplodoc-platform/components/compare/v6.2.1...v6.2.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* deduplicate concurrent script loads and allow retries ([899d3e0](https://github.com/diplodoc-platform/components/commit/899d3e0cbbcf02546ae720b2e91f858570710713))
+
 ## [6.2.1](https://github.com/diplodoc-platform/components/compare/v6.2.0...v6.2.1) (2026-12-15)
 
 

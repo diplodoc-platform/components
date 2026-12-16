@@ -22,19 +22,23 @@ export async function appendScript(options: AppendScriptOptions) {
     });
 }
 
-const APPENDED_SCRIPTS: Record<string, Event> = {};
+const scripts = new Map<string, Promise<Event>>();
 
-export async function appendScriptOnce(options: AppendScriptOptions) {
+export function appendScriptOnce(options: AppendScriptOptions) {
     const {url} = options;
-    const loadedEvent = APPENDED_SCRIPTS[url];
+    const existing = scripts.get(url);
 
-    if (loadedEvent) {
-        return Promise.resolve(loadedEvent);
+    if (existing) {
+        return existing;
     }
 
-    const event = await appendScript(options);
+    // Concurrent adapters must share the load before the first script finishes.
+    const pending = appendScript(options).catch((error: unknown) => {
+        scripts.delete(url);
+        throw error;
+    });
 
-    APPENDED_SCRIPTS[url] = event;
+    scripts.set(url, pending);
 
-    return event;
+    return pending;
 }

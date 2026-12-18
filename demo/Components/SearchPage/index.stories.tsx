@@ -11,6 +11,7 @@ const log = (...message: any[]) => console.log(...message);
 
 type Args = {
     Mobile: string;
+    placeholder?: string;
 };
 
 const SearchPageDemo = (args: Args) => {
@@ -26,6 +27,7 @@ const SearchPageDemo = (args: Args) => {
         <div className={isMobile === 'true' ? 'mobile' : 'desktop'}>
             <SearchPage
                 query={'test'}
+                placeholder={args.placeholder}
                 items={items}
                 page={page}
                 onPageChange={(newPage) => {
@@ -50,6 +52,7 @@ export default {
         Mobile: {
             control: 'boolean',
         },
+        placeholder: {control: 'text'},
     },
 };
 

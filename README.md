@@ -66,6 +66,14 @@ Append css
 @import '@doc-tools/transform/dist/css/yfm.css';
 ```
 
+### Search field label
+
+Pass the same `placeholder` string to `SearchSuggest` and `SearchPage` to use
+the same wording in the header and on the results page. For example, with
+`placeholder="Find an answer"`, the empty field shows “Find an answer”.
+The input keeps this text as its accessible name (`aria-label`) while the
+reader types. Omit `placeholder` to use the localized default (“Search” in English).
+
 ### AI action in search suggestions
 
 Pass `onAiAction` to `SearchSuggest` to let readers ask about their current query.

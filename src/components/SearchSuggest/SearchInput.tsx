@@ -62,6 +62,7 @@ export const SearchInput = memo(
                 id={id}
                 controlProps={{
                     role: 'combobox',
+                    'aria-label': placeholder,
                     'aria-autocomplete': 'list',
                     ...(controlProps || {}),
                 }}

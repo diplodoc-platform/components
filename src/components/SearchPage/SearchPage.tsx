@@ -20,6 +20,7 @@ interface Loading {
 
 interface InputProps {
     query: string;
+    placeholder?: string;
     onSubmit: (query: string) => void;
     filters?: React.ReactNode;
 }
@@ -117,8 +118,16 @@ const WithoutContentBlock: React.FC<RenderNoContent> = ({
     );
 };
 
-const InputBlock: React.FC<RenderInput> = ({query, onQueryUpdate, onSubmit, inputRef, filters}) => {
+const InputBlock: React.FC<RenderInput> = (props) => {
     const {t} = useTranslation('search');
+    const {
+        query,
+        placeholder = t('search_placeholder'),
+        onQueryUpdate,
+        onSubmit,
+        inputRef,
+        filters,
+    } = props;
 
     return (
         <div className={b('search-field')}>
@@ -134,7 +143,8 @@ const InputBlock: React.FC<RenderInput> = ({query, onQueryUpdate, onSubmit, inpu
                         size="l"
                         value={query}
                         autoFocus={true}
-                        placeholder={t('search_placeholder')}
+                        placeholder={placeholder}
+                        controlProps={{'aria-label': placeholder}}
                         onUpdate={onQueryUpdate}
                         hasClear={true}
                     />
@@ -158,6 +168,7 @@ const InputBlock: React.FC<RenderInput> = ({query, onQueryUpdate, onSubmit, inpu
 
 const SearchPage = ({
     query = '',
+    placeholder,
     items = [],
     page = 1,
     isMobile,
@@ -188,6 +199,7 @@ const SearchPage = ({
                 <InputBlock
                     {...{
                         query: currentQuery,
+                        placeholder,
                         onQueryUpdate: setCurrentQuery,
                         onSubmit,
                         inputRef,

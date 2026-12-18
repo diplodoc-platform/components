@@ -12,7 +12,12 @@ import './index.scss';
 
 const b = block('header');
 
-const SearchSuggestDemo = ({focusFirstSearchResult}: {focusFirstSearchResult: boolean}) => {
+type Args = {
+    focusFirstSearchResult: boolean;
+    placeholder?: string;
+};
+
+const SearchSuggestDemo = ({focusFirstSearchResult, placeholder}: Args) => {
     const provider: ISearchProvider = {
         init() {},
 
@@ -38,6 +43,7 @@ const SearchSuggestDemo = ({focusFirstSearchResult}: {focusFirstSearchResult: bo
         <FakeHeader className={b(null, className)}>
             <Component
                 provider={provider}
+                placeholder={placeholder}
                 focusFirstSearchResult={focusFirstSearchResult}
                 onFocus={() => setSearch(true)}
                 onBlur={() => setSearch(false)}
@@ -49,6 +55,9 @@ const SearchSuggestDemo = ({focusFirstSearchResult}: {focusFirstSearchResult: bo
 export default {
     title: 'Components/SearchSuggest',
     component: SearchSuggestDemo,
+    argTypes: {
+        placeholder: {control: 'text'},
+    },
 };
 
 export const SearchSuggest = {

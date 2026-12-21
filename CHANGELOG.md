@@ -1,5 +1,12 @@
 # История изменений
 
+## [6.2.3](https://github.com/diplodoc-platform/components/compare/v6.2.2...v6.2.3) (2026-12-21)
+
+
+### Bug Fixes
+
+* preserve link colors for inline code ([95637d9](https://github.com/diplodoc-platform/components/commit/95637d9eed5c48f2bc159105a64e79f886f86850))
+
 ## [6.2.2](https://github.com/diplodoc-platform/components/compare/v6.2.1...v6.2.2) (2026-12-16)
 
 

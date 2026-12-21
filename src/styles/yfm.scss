@@ -108,6 +108,10 @@
         color: var(--yfm-color-inline-code, var(--yfm-color-text));
     }
 
+    a code {
+        color: inherit;
+    }
+
     pre > code {
         font-size: var(--dc-code-font-size);
         line-height: var(--dc-code-line-height);

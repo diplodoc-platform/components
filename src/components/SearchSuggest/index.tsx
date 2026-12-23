@@ -55,6 +55,7 @@ export interface SearchSuggestProps {
     focusFirstSearchResult?: boolean;
     hasClear?: boolean;
     withFocusOverlay?: boolean;
+    popupHeader?: React.ReactNode;
     emptyState?: React.ReactNode;
     onAiAction?: (query: string) => void;
 }
@@ -73,6 +74,23 @@ export interface SearchSuggestApi {
      * typing or pressing Arrow Down shows them again.
      */
     close(): void;
+}
+
+function focusHeader(event: KeyboardEvent<HTMLElement>, header: HTMLElement | null) {
+    if (event.key !== 'Tab' || event.shiftKey) {
+        return false;
+    }
+
+    const control = header?.querySelector<HTMLElement>(
+        'button:not(:disabled), input:not(:disabled)',
+    );
+    if (!control) {
+        return false;
+    }
+
+    event.preventDefault();
+    control.focus();
+    return true;
 }
 
 const MIMIC_PC_CONTROL = 'pc-control pc-control_size_l pc-control_theme_primary';
@@ -109,6 +127,7 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
         focusFirstSearchResult = false,
         hasClear = false,
         withFocusOverlay = false,
+        popupHeader,
         emptyState,
         onAiAction,
     } = props;
@@ -117,6 +136,7 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
     const input = useRef<HTMLElement>(null);
     const [suggest, setSuggest] = useState<LegacyList<SearchSuggestItem> | null>(null);
     const id = useMemo(uniqueId, []);
+    const header = useRef<HTMLDivElement>(null);
     const [query, setQuery] = useState('');
     const [active, setActive] = useState<undefined | number>(undefined);
     const {focused, setFocused, handlers, onItemPointerDown, isFocusPending, notifyingFocus} =
@@ -183,6 +203,9 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
             if (event.nativeEvent.isComposing || !query) {
                 return;
             }
+            if (popupOpen && focusHeader(event, header.current)) {
+                return;
+            }
             // Full search is independent of the suggestion list, including after Escape.
             if (
                 event.key === 'Enter' &&
@@ -221,6 +244,7 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
         },
         [
             query,
+            popupOpen,
             focused,
             isFocusPending,
             open,
@@ -317,7 +341,11 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
                     setDismissed(false);
                     handlers.onFocus(event);
                 }}
-                onBlur={handlers.onBlur}
+                onBlur={(event) => {
+                    if (!header.current?.contains(event.relatedTarget)) {
+                        handlers.onBlur(event);
+                    }
+                }}
                 ref={input}
                 id={`dc-${id}-input`}
                 size="l"
@@ -358,6 +386,32 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
                     anchorElement={input.current}
                     strategy="fixed"
                 >
+                    {popupHeader && (
+                        <div
+                            ref={header}
+                            className={b('header')}
+                            onKeyDown={(event) => {
+                                if (
+                                    event.key === 'Tab' &&
+                                    event.shiftKey &&
+                                    event.target === header.current?.querySelector('button')
+                                ) {
+                                    event.preventDefault();
+                                    input.current?.querySelector('input')?.focus();
+                                }
+                            }}
+                            onBlur={(event) => {
+                                if (
+                                    !event.currentTarget.contains(event.relatedTarget) &&
+                                    !input.current?.contains(event.relatedTarget)
+                                ) {
+                                    handlers.onBlur(event);
+                                }
+                            }}
+                        >
+                            {popupHeader}
+                        </div>
+                    )}
                     <Suggest
                         ref={setListRef}
                         id={`dc-${id}-list`}

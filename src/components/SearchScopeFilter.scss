@@ -1,0 +1,14 @@
+.dc-search-scope {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+
+    > :first-child {
+        min-width: 0;
+        max-width: calc(100% - 32px);
+    }
+
+    button {
+        max-width: 100%;
+    }
+}

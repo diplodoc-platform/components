@@ -26,6 +26,7 @@ export * from './components/OutsideClick';
 export * from './components/TocNavPanel';
 export * from './components/Tags';
 export * from './components/TagsFilter';
+export * from './components/SearchScopeFilter';
 export * from './components/Feedback';
 export * from './components/Control';
 export * from './components/Controls';

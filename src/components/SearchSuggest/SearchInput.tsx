@@ -16,7 +16,7 @@ type SuggestInputProps = {
     onUpdate?: (item: string) => void;
     onKeyDown?: (event: KeyboardEvent<HTMLElement>) => void;
     onFocus?: (event: SyntheticEvent) => void;
-    onBlur?: (event: SyntheticEvent) => void;
+    onBlur?: (event: React.FocusEvent) => void;
     className?: string;
     controlProps?: React.InputHTMLAttributes<HTMLInputElement>;
     hasClear?: boolean;

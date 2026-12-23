@@ -268,6 +268,7 @@ export interface ISearchProvider {
 }
 
 interface ISearchResultBase {
+    source?: string;
     type: SuggestItemType;
     title: string;
     description?: string;

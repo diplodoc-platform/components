@@ -1,5 +1,17 @@
 # История изменений
 
+## [6.3.0](https://github.com/diplodoc-platform/components/compare/v6.2.3...v6.3.0) (2026-12-23)
+
+
+### Features
+
+* **components:** expose a controlled documentation version selector ([0414cb8](https://github.com/diplodoc-platform/components/commit/0414cb81ff5e66dd805895851e19331a7645a8aa))
+
+
+### Bug Fixes
+
+* **components:** preserve search selection and keep mobile chat controls visible #DOCSTOOLS-7123 ([47261e7](https://github.com/diplodoc-platform/components/commit/47261e7d33591a2b42fe06d4bcad0d1ed89e3040))
+
 ## [6.2.3](https://github.com/diplodoc-platform/components/compare/v6.2.2...v6.2.3) (2026-12-21)
 
 

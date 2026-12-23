@@ -13,7 +13,6 @@ import './SearchScopeFilter.scss';
 export interface SearchScope {
     value: string;
     title: string;
-    section?: string;
 }
 
 export interface SearchScopeFilterProps {
@@ -23,46 +22,19 @@ export interface SearchScopeFilterProps {
     label?: string;
 }
 
-type Option = {value: string; content: string};
-type Section = {label: string; options: Option[]};
-
-function optionsFor(groups: SearchScope[], all: string) {
-    const options: (Option | Section)[] = [{value: '', content: all}];
-    for (const {value, title, section} of groups) {
-        const option = {value, content: title};
-        const last = options[options.length - 1];
-        if (!section) {
-            options.push(option);
-        } else if ('label' in last && last.label === section) {
-            last.options.push(option);
-        } else {
-            options.push({label: section, options: [option]});
-        }
-    }
-
-    return options;
-}
-
 function filterControl(caption: string, title: string): SelectRenderControl {
     return function FilterButton({ref, triggerProps}) {
         return (
-            <Button
-                {...triggerProps}
-                ref={ref as Ref<HTMLButtonElement>}
-                view="flat"
-                size="m"
-                title={title}
-            >
+            <Button {...triggerProps} ref={ref as Ref<HTMLButtonElement>} view="flat" size="m">
                 {caption}: <strong>{title}</strong>
             </Button>
         );
     };
 }
 
-function Reset({onClick}: {onClick: () => void}) {
-    const {t} = useTranslation('search');
+function Reset({onClick, label}: {onClick: () => void; label: string}) {
     return (
-        <Button view="flat" size="m" aria-label={t('search_reset-filters')} onClick={onClick}>
+        <Button view="flat" size="m" aria-label={label} onClick={onClick}>
             <Icon data={ArrowRotateLeft} size={16} />
         </Button>
     );
@@ -77,7 +49,7 @@ export function SearchScopeFilter({groups, value, onChange, label}: SearchScopeF
         <div className="dc-search-scope">
             <Select
                 disablePortal
-                filterable
+                popupClassName="dc-search-scope__menu"
                 selectionStyle="none"
                 renderOption={(option) => (
                     <span className="dc-search-scope__option">
@@ -88,12 +60,15 @@ export function SearchScopeFilter({groups, value, onChange, label}: SearchScopeF
                     </span>
                 )}
                 value={[value]}
-                options={optionsFor(groups, all)}
+                options={[
+                    {value: '', content: all},
+                    ...groups.map((group) => ({value: group.value, content: group.title})),
+                ]}
                 aria-label={caption}
                 renderControl={filterControl(caption, title)}
                 onUpdate={([next]) => onChange(next || '')}
             />
-            <Reset onClick={() => onChange('')} />
+            <Reset label={t('search_reset-project')} onClick={() => onChange('')} />
         </div>
     );
 }
@@ -168,7 +143,7 @@ export function SearchTagsSelect({
                     </>
                 )}
             />
-            <Reset onClick={() => onChange([])} />
+            <Reset label={t('search_reset-tags')} onClick={() => onChange([])} />
         </div>
     );
 }

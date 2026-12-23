@@ -139,6 +139,8 @@
     "search_request-query": "תוצאות חיפוש",
     "search_not-found-title": "אין תוצאות לבקשה שלך",
     "search_not-found-filtered-text": "אין תוצאות התואמות לתגיות שנבחרו: {{tags}}. יש לאפס את המסנן או לשנות את החיפוש.",
+    "search_scope": "מדריך",
+    "search_scope-all": "הכול",
     "search_reset-filters": "איפוס המסנן",
     "search_not-found-text": "נא לבדוק את האיות או לנסות מילות מפתח אחרות",
     "search_mark_like": "אהבתי",

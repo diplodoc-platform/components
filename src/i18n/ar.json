@@ -139,6 +139,8 @@
     "search_request-query": "نتائج البحث",
     "search_not-found-title": "تعذّر العثور على نتائج لطلبك",
     "search_not-found-filtered-text": "لا توجد نتائج تطابق الوسوم المحددة: {{tags}}. أعد تعيين الفلتر أو غيّر الاستعلام.",
+    "search_scope": "الدليل",
+    "search_scope-all": "الكل",
     "search_reset-filters": "إعادة تعيين الفلتر",
     "search_not-found-text": "يرجى مراجعة الكتابة الإملائية للكلمات أو تجربة كلمات مفتاحية أخرى.",
     "search_mark_like": "إعجاب",

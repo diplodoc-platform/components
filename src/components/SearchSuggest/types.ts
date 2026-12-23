@@ -23,6 +23,7 @@ interface SearchSuggestTextItem extends SearchSuggestBaseItem {
 }
 
 export interface SearchSuggestPageItem extends SearchSuggestBaseItem {
+    source?: string;
     type: SuggestItemType.Page;
     title: string;
     link: string;

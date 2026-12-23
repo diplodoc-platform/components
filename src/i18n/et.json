@@ -139,6 +139,8 @@
     "search_request-query": "Päringu tulemused",
     "search_not-found-title": "Teie pärngu põhjal ei leitud midagi",
     "search_not-found-filtered-text": "Valitud siltidega tulemusi ei leitud: {{tags}}. Lähtesta filter või muuda päringut.",
+    "search_scope": "Juhend",
+    "search_scope-all": "Kõik",
     "search_reset-filters": "Lähtesta filter",
     "search_not-found-text": "Palun kontrollige õiget õigekirja või proovige teisi märksõnu.",
     "search_mark_like": "see, mis vaja",

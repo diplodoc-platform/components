@@ -15,7 +15,16 @@ type UseProviderOptions = {
     withAllResults?: boolean;
 };
 
-const cache = new Map<string, SearchSuggestItem[]>();
+const caches = new WeakMap<ISearchProvider, Map<string, SearchSuggestItem[]>>();
+
+function providerCache(provider: ISearchProvider) {
+    let cache = caches.get(provider);
+    if (!cache) {
+        cache = new Map();
+        caches.set(provider, cache);
+    }
+    return cache;
+}
 
 export function useProvider(
     provider: ISearchProvider,
@@ -24,11 +33,12 @@ export function useProvider(
 ): Items {
     const {withAllResults = true} = options;
     const wait = useRef<Zalgo<SearchSuggestItem[] | null>>(null);
-    const [result, setResult] = useState<{key: string; items: Items}>();
+    const [result, setResult] = useState<{key: string; items: Items; provider: ISearchProvider}>();
+    const cache = providerCache(provider);
     const cacheKey = `${withAllResults ? 'all' : 'items'}:${query}`;
-    // Read the module-level cache only when the key changes. Results fetched for the
+    // Read the provider cache only when the key changes. Results fetched for the
     // current key arrive through `result`, so a later cache write needs no re-render.
-    const cached = useMemo(() => cache.get(cacheKey), [cacheKey]);
+    const cached = useMemo(() => cache.get(cacheKey), [cache, cacheKey]);
     const {t} = useTranslation('search-suggest');
 
     const suggest = useMemo(
@@ -60,15 +70,15 @@ export function useProvider(
                     }
                 })());
 
-                setResult({key, items: promise});
+                setResult({key, provider, items: promise});
 
                 promise.then((items) => {
                     if (wait.current === promise) {
-                        setResult({key, items});
+                        setResult({key, provider, items});
                     }
                 });
             }, 300),
-        [t, provider, withAllResults],
+        [cache, t, provider, withAllResults],
     );
 
     useEffect(() => {
@@ -83,7 +93,9 @@ export function useProvider(
         return suggest.cancel;
     }, [query, suggest, cacheKey, cached]);
 
-    return cached ?? (result?.key === cacheKey ? result.items : null);
+    return (
+        cached ?? (result?.provider === provider && result.key === cacheKey ? result.items : null)
+    );
 }
 
 function format(
@@ -116,6 +128,7 @@ function format(
                 title: item.title,
                 link: item.link,
                 description: item.description,
+                source: item.source,
                 breadcrumbs: item.breadcrumbs,
                 icon: item.icon,
                 hint: item.hint,

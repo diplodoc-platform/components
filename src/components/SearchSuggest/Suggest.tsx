@@ -82,6 +82,8 @@ type SuggestProps = {
     query: string;
     provider: ISearchProvider;
     withAllResults?: boolean;
+    allResultsTitle?: string;
+    scoped?: boolean;
     emptyState?: ReactNode;
     prependItems?: SearchSuggestActionItem[];
 } & Omit<SuggestListProps, 'items'>;
@@ -89,7 +91,12 @@ type SuggestProps = {
 export const Suggest = memo(
     forwardRef<LegacyList<SearchSuggestItem>, SuggestProps>((props, ref) => {
         const {query, provider, withAllResults = true, emptyState, prependItems} = props;
-        const items = useProvider(provider, query, {withAllResults});
+        const {t} = useTranslation('search');
+        const items = useProvider(provider, query, {
+            withAllResults,
+            allResultsTitle:
+                props.allResultsTitle ?? (props.scoped ? t('search_advanced') : undefined),
+        });
         const searchResults = Array.isArray(items) ? items : [];
         const results = prependItems ? [...prependItems, ...searchResults] : searchResults;
 

@@ -93,17 +93,8 @@ export const renderSuggestItem = (
                 >
                     <SuggestItemContentWrapper item={item}>
                         <HTML className={b('item-title')}>{item.title}</HTML>
-                        {item.source ? (
-                            <span className={b('item-description')}>
-                                <strong>
-                                    {item.source}
-                                    {item.description && ' · '}
-                                </strong>
-                                <HTML>{item.description}</HTML>
-                            </span>
-                        ) : (
-                            <HTML className={b('item-description')}>{item.description}</HTML>
-                        )}
+                        {item.source && <span className={b('item-source')}>{item.source}</span>}
+                        <HTML className={b('item-description')}>{item.description}</HTML>
                     </SuggestItemContentWrapper>
                 </Link>
             );

@@ -55,8 +55,6 @@
 
         &_scoped {
             #{$block}__item_type_page {
-                padding-block: var(--g-spacing-2);
-
                 #{$block}__item-title {
                     font-weight: var(--dv-search-title-weight, inherit);
                     color: var(--dv-search-title-color, var(--g-color-text-link));
@@ -72,6 +70,10 @@
                     text-overflow: ellipsis;
                     margin-top: var(--g-spacing-1);
                     color: var(--dv-search-source-color, var(--g-color-text-secondary));
+                }
+
+                #{$block}__item-source + #{$block}__item-description {
+                    margin-top: 0;
                 }
 
                 #{$block}__item-description {

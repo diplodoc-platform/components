@@ -22,6 +22,28 @@
     }
 }
 
+.dc-search-scope__menu {
+    --g-list-item-view-padding-inline: var(--g-spacing-2);
+    --g-list-item-view-border-radius: 0px;
+
+    [role='listbox'] {
+        padding-inline: 0;
+    }
+
+    [role='option'][aria-selected='true'] {
+        --g-list-item-view-background-color: var(--g-color-base-selection);
+        --g-list-item-view-background-color-hover: var(--g-color-base-selection-hover);
+
+        &[data-active] {
+            --g-list-item-view-background-color: var(--g-color-base-selection-hover);
+        }
+    }
+
+    [role='option'][data-active]:not([aria-selected='true']) {
+        --g-list-item-view-background-color: var(--g-color-base-simple-hover);
+    }
+}
+
 .dc-search-scope__option {
     display: flex;
     align-items: center;

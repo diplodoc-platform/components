@@ -41,6 +41,7 @@ interface SearchSuggestDelimiterItem extends SearchSuggestBaseItem {
 }
 
 interface SearchSuggestLinkItem extends SearchSuggestBaseItem {
+    allResults?: boolean;
     type: SuggestItemType.Link;
     title: string;
     link: string;

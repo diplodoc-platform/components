@@ -1,4 +1,4 @@
-import type {KeyboardEvent, SyntheticEvent} from 'react';
+import type {KeyboardEvent} from 'react';
 import type {TextInputSize} from '@gravity-ui/uikit';
 
 import React, {forwardRef, memo} from 'react';
@@ -15,7 +15,7 @@ type SuggestInputProps = {
     endContent?: React.ReactNode;
     onUpdate?: (item: string) => void;
     onKeyDown?: (event: KeyboardEvent<HTMLElement>) => void;
-    onFocus?: (event: SyntheticEvent) => void;
+    onFocus?: (event: React.FocusEvent) => void;
     onBlur?: (event: React.FocusEvent) => void;
     className?: string;
     controlProps?: React.InputHTMLAttributes<HTMLInputElement>;

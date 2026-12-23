@@ -35,6 +35,11 @@ interface RenderNoContent extends Loading {
 }
 
 interface SearchPageProps extends RenderNoContent {
+    /**
+     * Replaces SearchItem inside the page's result wrapper. The renderer owns
+     * click tracking and feedback controls. The page does not call itemOnClick,
+     * relevantOnClick or irrelevantOnClick for custom results.
+     */
     renderItem?: (item: ISearchItem) => React.ReactNode;
     items: ISearchItem[];
     page: number;
@@ -70,7 +75,9 @@ const FoundBlock: React.FC<RenderFoundProps> = ({
             <div className={b('search-list')}>
                 {items.map((item) =>
                     renderItem ? (
-                        <React.Fragment key={item.url}>{renderItem(item)}</React.Fragment>
+                        <div key={item.url} className={b('search-item')}>
+                            {renderItem(item)}
+                        </div>
                     ) : (
                         <SearchItem
                             key={item.url}

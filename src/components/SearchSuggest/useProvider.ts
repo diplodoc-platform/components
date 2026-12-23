@@ -191,6 +191,7 @@ function format(
             type: SuggestItemType.Link,
             title: allResultsTitle || t('search-suggest_all-results'),
             link: page,
+            allResults: true,
         });
     }
 

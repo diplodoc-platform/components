@@ -14,6 +14,7 @@ export interface ISearchItem {
     title: string;
     description?: string;
     source?: string;
+    tags?: string[];
 }
 
 export interface SearchOnClickProps {
@@ -45,12 +46,6 @@ const SearchItem = memo<SearchPageInnerProps>(
                         onClick={() => (itemOnClick ? itemOnClick(item) : undefined)}
                     >
                         <HTML className={b('item-title')}>{title}</HTML>
-                        {item.source && (
-                            <strong className={b('item-source')}>
-                                {item.source}
-                                {description && ' · '}
-                            </strong>
-                        )}
                         <HTML className={b('item-description')}>{description}</HTML>
                     </a>
                     {irrelevantOnClick && relevantOnClick && (

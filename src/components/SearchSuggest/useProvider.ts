@@ -13,6 +13,7 @@ type Zalgo<T> = Promise<T> | T;
 type Items = Zalgo<SearchSuggestItem[] | null>;
 type UseProviderOptions = {
     withAllResults?: boolean;
+    allResultsTitle?: string;
 };
 
 const caches = new WeakMap<ISearchProvider, Map<string, SearchSuggestItem[]>>();
@@ -31,11 +32,11 @@ export function useProvider(
     query: string,
     options: UseProviderOptions = {},
 ): Items {
-    const {withAllResults = true} = options;
+    const {withAllResults = true, allResultsTitle} = options;
     const wait = useRef<Zalgo<SearchSuggestItem[] | null>>(null);
     const [result, setResult] = useState<{key: string; items: Items; provider: ISearchProvider}>();
     const cache = providerCache(provider);
-    const cacheKey = `${withAllResults ? 'all' : 'items'}:${query}`;
+    const cacheKey = JSON.stringify([withAllResults, allResultsTitle, query]);
     // Read the provider cache only when the key changes. Results fetched for the
     // current key arrive through `result`, so a later cache write needs no re-render.
     const cached = useMemo(() => cache.get(cacheKey), [cache, cacheKey]);
@@ -53,6 +54,7 @@ export function useProvider(
                             (args) => provider.link(args),
                             t,
                             withAllResults,
+                            allResultsTitle,
                         );
 
                         cache.set(key, items);
@@ -78,7 +80,7 @@ export function useProvider(
                     }
                 });
             }, 300),
-        [cache, t, provider, withAllResults],
+        [cache, t, provider, withAllResults, allResultsTitle],
     );
 
     useEffect(() => {
@@ -104,6 +106,7 @@ function format(
     link: Link,
     t: TFunction,
     withAllResults: boolean,
+    allResultsTitle?: string,
 ) {
     const page = link(query);
     const preparedItems: SearchSuggestItem[] = [];
@@ -183,10 +186,10 @@ function format(
 
     const result = preparedItems.concat(groupedItems);
 
-    if (withAllResults && result.length > 0 && page) {
+    if (withAllResults && (result.length > 0 || allResultsTitle) && page) {
         result.push({
             type: SuggestItemType.Link,
-            title: t('search-suggest_all-results'),
+            title: allResultsTitle || t('search-suggest_all-results'),
             link: page,
         });
     }

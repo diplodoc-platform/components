@@ -52,6 +52,7 @@ export interface SearchSuggestProps {
     endContent?: React.ReactNode;
     closeButton?: boolean;
     withAllResults?: boolean;
+    allResultsTitle?: string;
     focusFirstSearchResult?: boolean;
     hasClear?: boolean;
     withFocusOverlay?: boolean;
@@ -380,7 +381,7 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
                         }
                     }}
                     id={`dc-popup-${id}`}
-                    className={b('popup')}
+                    className={b('popup', {scoped: Boolean(popupHeader)})}
                     style={{width: box.width}}
                     zIndex={1002}
                     anchorElement={input.current}
@@ -418,6 +419,8 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
                         query={query}
                         provider={provider}
                         withAllResults={withAllResults}
+                        allResultsTitle={props.allResultsTitle}
+                        scoped={Boolean(popupHeader)}
                         activeItemIndex={activeIndex}
                         // Clearing the default row leaves it highlighted but unreachable by Enter.
                         deactivateOnLeave={!focusFirstSearchResult || activeIndex !== 0}

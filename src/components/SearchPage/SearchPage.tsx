@@ -35,6 +35,7 @@ interface RenderNoContent extends Loading {
 }
 
 interface SearchPageProps extends RenderNoContent {
+    renderItem?: (item: ISearchItem) => React.ReactNode;
     items: ISearchItem[];
     page: number;
     isMobile?: boolean;
@@ -42,12 +43,15 @@ interface SearchPageProps extends RenderNoContent {
     hasRequest?: boolean;
 }
 
-type RenderFoundProps = {items: ISearchItem[]} & SearchOnClickProps & PaginatorProps;
+type RenderFoundProps = Pick<SearchPageProps, 'items' | 'renderItem'> &
+    SearchOnClickProps &
+    PaginatorProps;
 
 type SearchPageInnerProps = SearchPageProps & SearchOnClickProps & InputProps & PaginatorProps;
 
 const FoundBlock: React.FC<RenderFoundProps> = ({
     items,
+    renderItem,
     itemOnClick,
     irrelevantOnClick,
     relevantOnClick,
@@ -64,16 +68,20 @@ const FoundBlock: React.FC<RenderFoundProps> = ({
         <div className={b('search-result')}>
             <h2 className={b('subtitle')}>{t('search_request-query')}</h2>
             <div className={b('search-list')}>
-                {items.map((item: ISearchItem) => (
-                    <SearchItem
-                        key={item.url}
-                        item={item}
-                        className={b('search-item')}
-                        itemOnClick={itemOnClick}
-                        irrelevantOnClick={irrelevantOnClick}
-                        relevantOnClick={relevantOnClick}
-                    />
-                ))}
+                {items.map((item) =>
+                    renderItem ? (
+                        <React.Fragment key={item.url}>{renderItem(item)}</React.Fragment>
+                    ) : (
+                        <SearchItem
+                            key={item.url}
+                            item={item}
+                            className={b('search-item')}
+                            itemOnClick={itemOnClick}
+                            irrelevantOnClick={irrelevantOnClick}
+                            relevantOnClick={relevantOnClick}
+                        />
+                    ),
+                )}
             </div>
             <div className={b('paginator')}>
                 <Paginator
@@ -159,6 +167,7 @@ const InputBlock: React.FC<RenderInput> = ({query, onQueryUpdate, onSubmit, inpu
 const SearchPage = ({
     query = '',
     items = [],
+    renderItem,
     page = 1,
     isMobile,
     totalItems,
@@ -200,6 +209,7 @@ const SearchPage = ({
                     <FoundBlock
                         {...{
                             items,
+                            renderItem,
                             page,
                             isMobile,
                             totalItems,

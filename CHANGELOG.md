@@ -1,5 +1,19 @@
 # История изменений
 
+## [6.4.0](https://github.com/diplodoc-platform/components/compare/v6.3.0...v6.4.0) (2026-12-23)
+
+
+### Features
+
+* **search:** add a shared scope filter and result source labels ([8364041](https://github.com/diplodoc-platform/components/commit/83640414deb1a98e22383148b471d02187536a45))
+* **search:** share themed result cards and tag filters with scoped search ([59cb27b](https://github.com/diplodoc-platform/components/commit/59cb27ba49ed750506a4c2db6d1be3764ba77769))
+
+
+### Bug Fixes
+
+* **search:** match the viewer’s flat project selector and result styles ([e9a6813](https://github.com/diplodoc-platform/components/commit/e9a6813e24a00e458d9b80d5a59a46c80bb349b2))
+* **search:** refine project filters and keyboard navigation with browser coverage ([a4dd429](https://github.com/diplodoc-platform/components/commit/a4dd42921040010dfcfe2dfa7b66d600c46948a9))
+
 ## [6.3.0](https://github.com/diplodoc-platform/components/compare/v6.2.3...v6.3.0) (2026-12-23)
 
 

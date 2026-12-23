@@ -26,7 +26,13 @@ export * from './components/OutsideClick';
 export * from './components/TocNavPanel';
 export * from './components/Tags';
 export * from './components/TagsFilter';
-export * from './components/SearchScopeFilter';
+export * from './components/SearchProjectFilter';
+// Keep the original names for clients already using the scope filter.
+export {SearchProjectFilter as SearchScopeFilter} from './components/SearchProjectFilter';
+export type {
+    SearchProject as SearchScope,
+    SearchProjectFilterProps as SearchScopeFilterProps,
+} from './components/SearchProjectFilter';
 export * from './components/Feedback';
 export * from './components/Control';
 export * from './components/Controls';

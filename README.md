@@ -139,6 +139,37 @@ requires `mdDocsUrl`. Both controls keep their existing defaults when these keys
 are omitted. The existing `markdownActions` modes are unchanged: `'dropdown'` and
 `'visible'` select the actions layout, while `'none'` hides both controls.
 
+### Local search across projects
+
+Use `SearchProjectFilter` in `SearchSuggest.popupHeader` and `SearchPage.filters`.
+Pass the same project list and selected value to both controls. An empty value selects
+all projects. Supply a new provider when the selection changes so suggestions for the
+same query stay separate. Set `source` to the human-readable guide name on each result.
+The filter is also exported as `SearchScopeFilter` for existing consumers.
+
+`SearchPage.renderItem` replaces the default result, including click tracking and feedback
+buttons. The page supplies the spacing. Use `SearchResultCard.onOpen` and `onTagClick` to
+track custom results. Return `null` from `tagLink` to omit a tag. Tags keep their original
+case. See [the project search stories](demo/Components/ProjectSearch/index.stories.tsx)
+for a working example.
+
+#### Search theme
+
+Set these CSS properties on the theme root that contains both the results and the
+suggestion popup portal (for example, on `body`). Gravity UI supplies the default colors
+in light and dark themes. Project suggestions and cards use the same title styles.
+The action in the tag popup also uses the title link color.
+
+| Property                        | Default                          |
+| ------------------------------- | -------------------------------- |
+| `--dv-search-title-color`       | `var(--g-color-text-link)`       |
+| `--dv-search-title-weight`      | `400`                            |
+| `--dv-search-title-hover-color` | `var(--g-color-text-link-hover)` |
+| `--dv-search-source-color`      | `var(--g-color-text-secondary)`  |
+| `--dv-search-description-color` | `var(--g-color-text-primary)`    |
+| `--dv-search-tag-background`    | `var(--g-color-base-misc-light)` |
+| `--dv-search-tag-color`         | `var(--g-color-text-misc-heavy)` |
+
 ## Development
 
 To build the project correctly you need to install `python@2`.

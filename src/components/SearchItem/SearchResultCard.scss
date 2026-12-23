@@ -64,10 +64,6 @@
         line-height: var(--g-text-body-2-line-height);
         overflow-wrap: anywhere;
         text-decoration: none;
-
-        &::first-letter {
-            text-transform: uppercase;
-        }
     }
 
     a:focus-visible {
@@ -81,7 +77,7 @@
     margin: var(--g-spacing-1);
     padding: var(--g-spacing-1) var(--g-spacing-2);
     border-radius: var(--g-border-radius-xs);
-    color: var(--dv-search-title-color, var(--g-color-text-primary));
+    color: var(--dv-search-title-color, var(--g-color-text-link));
     text-decoration: none;
 
     &:hover,

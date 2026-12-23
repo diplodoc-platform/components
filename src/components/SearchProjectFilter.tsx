@@ -8,15 +8,15 @@ import {Button, Icon, Select} from '@gravity-ui/uikit';
 import {useTranslation} from '../hooks';
 
 import {getPublicTags} from './TagsFilter/utils';
-import './SearchScopeFilter.scss';
+import './SearchProjectFilter.scss';
 
-export interface SearchScope {
+export interface SearchProject {
     value: string;
     title: string;
 }
 
-export interface SearchScopeFilterProps {
-    groups: SearchScope[];
+export interface SearchProjectFilterProps {
+    groups: SearchProject[];
     value: string;
     onChange: (value: string) => void;
     label?: string;
@@ -40,10 +40,10 @@ function Reset({onClick, label}: {onClick: () => void; label: string}) {
     );
 }
 
-export function SearchScopeFilter({groups, value, onChange, label}: SearchScopeFilterProps) {
+export function SearchProjectFilter({groups, value, onChange, label}: SearchProjectFilterProps) {
     const {t} = useTranslation('search');
     const all = t('search_scope-all');
-    const caption = label || t('search_scope');
+    const caption = label || t('search_project');
     const title = groups.find((group) => group.value === value)?.title || all;
     return (
         <div className="dc-search-scope">
@@ -89,8 +89,9 @@ export function SearchTagsSelect({
     const [open, setOpen] = useState(false);
     const [draft, setDraft] = useState(selected);
     const tagCounts = new Map(Object.entries(counts || {}));
-    const summary =
-        selected.slice(0, 2).join(', ') + (selected.length > 2 ? ' +' + (selected.length - 2) : '');
+    const visible = selected.slice(0, 2).join(', ');
+    const summary = selected.length > 2 ? `${visible} +${selected.length - 2}` : visible;
+
     return (
         <div className="dc-search-scope">
             <Select

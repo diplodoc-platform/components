@@ -77,14 +77,31 @@ export interface SearchSuggestApi {
     close(): void;
 }
 
+function firstHeaderControl(header: HTMLElement | null) {
+    const controls = header?.querySelectorAll<HTMLElement>(
+        'button, input, select, textarea, a[href], [tabindex]',
+    );
+
+    return Array.from(controls ?? []).find((control) => {
+        // Floating UI temporarily removes portal controls from the tab order
+        // while focus is outside. It saves the original tab index here.
+        const tabIndex = control.getAttribute('data-tabindex') ?? control.tabIndex;
+        return (
+            Number(tabIndex) >= 0 &&
+            !control.matches(':disabled') &&
+            !control.closest('[inert]') &&
+            control.getClientRects().length > 0 &&
+            getComputedStyle(control).visibility === 'visible'
+        );
+    });
+}
+
 function focusHeader(event: KeyboardEvent<HTMLElement>, header: HTMLElement | null) {
     if (event.key !== 'Tab' || event.shiftKey) {
         return false;
     }
 
-    const control = header?.querySelector<HTMLElement>(
-        'button:not(:disabled), input:not(:disabled)',
-    );
+    const control = firstHeaderControl(header);
     if (!control) {
         return false;
     }
@@ -261,6 +278,30 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
         ],
     );
 
+    const onHeaderKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+        if (event.defaultPrevented || event.nativeEvent.isComposing) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
+            // Let an open nested select handle its own Escape first.
+            if (event.currentTarget.querySelector('[aria-expanded="true"]')) {
+                return;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+            input.current?.querySelector('input')?.focus();
+            dismiss();
+        } else if (
+            event.key === 'Tab' &&
+            event.shiftKey &&
+            event.target === firstHeaderControl(event.currentTarget)
+        ) {
+            event.preventDefault();
+            input.current?.querySelector('input')?.focus();
+        }
+    };
+
     const close = useCallback(() => {
         setActive(undefined);
         setFocused(false);
@@ -339,6 +380,9 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
             <a ref={href} href="#" hidden aria-hidden />
             <SearchInput
                 onFocus={(event) => {
+                    if (header.current?.contains(event.relatedTarget)) {
+                        return;
+                    }
                     setDismissed(false);
                     handlers.onFocus(event);
                 }}
@@ -391,16 +435,7 @@ export const SearchSuggest = forwardRef<SearchSuggestApi, SearchSuggestProps>((p
                         <div
                             ref={header}
                             className={b('header')}
-                            onKeyDown={(event) => {
-                                if (
-                                    event.key === 'Tab' &&
-                                    event.shiftKey &&
-                                    event.target === header.current?.querySelector('button')
-                                ) {
-                                    event.preventDefault();
-                                    input.current?.querySelector('input')?.focus();
-                                }
-                            }}
+                            onKeyDown={onHeaderKeyDown}
                             onBlur={(event) => {
                                 if (
                                     !event.currentTarget.contains(event.relatedTarget) &&

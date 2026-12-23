@@ -56,24 +56,12 @@
         &_scoped {
             #{$block}__item_type_page {
                 #{$block}__item-title {
-                    font-weight: var(--dv-search-title-weight, inherit);
+                    font-weight: var(--dv-search-title-weight, 400);
                     color: var(--dv-search-title-color, var(--g-color-text-link));
                 }
 
                 &:hover #{$block}__item-title {
                     color: var(--dv-search-title-hover-color, var(--g-color-text-link-hover));
-                }
-
-                #{$block}__item-source {
-                    display: block;
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                    margin-top: var(--g-spacing-1);
-                    color: var(--dv-search-source-color, var(--g-color-text-secondary));
-                }
-
-                #{$block}__item-source + #{$block}__item-description {
-                    margin-top: 0;
                 }
 
                 #{$block}__item-description {
@@ -124,6 +112,18 @@
         text-overflow: ellipsis;
 
         @include mixins.text-size(body-1);
+
+        &-source {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: var(--g-spacing-1);
+            color: var(--dv-search-source-color, var(--g-color-text-secondary));
+
+            + #{$block}__item-description {
+                margin-top: 0;
+            }
+        }
 
         &-content {
             display: flex;

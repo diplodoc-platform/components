@@ -11,6 +11,7 @@ import pick from 'lodash/pick';
 
 import {useTranslation} from '../../hooks';
 
+import {SuggestItemType} from './types';
 import {useProvider} from './useProvider';
 import './index.scss';
 
@@ -98,6 +99,8 @@ export const Suggest = memo(
                 props.allResultsTitle ?? (props.scoped ? t('search_advanced') : undefined),
         });
         const searchResults = Array.isArray(items) ? items : [];
+        const onlyAllResults =
+            searchResults[0]?.type === SuggestItemType.Link && searchResults[0].allResults;
         const results = prependItems ? [...prependItems, ...searchResults] : searchResults;
 
         const listProps = pick(props, [
@@ -112,6 +115,7 @@ export const Suggest = memo(
         // A pressed action must keep its DOM node while the provider refreshes the other rows.
         return (
             <>
+                {onlyAllResults && <SuggestEmpty query={query} emptyState={emptyState} />}
                 {results.length > 0 && <SuggestList ref={ref} items={results} {...listProps} />}
                 {query && !Array.isArray(items) && <SuggestLoader />}
                 {Array.isArray(items) && !items.length && (

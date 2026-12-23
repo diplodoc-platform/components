@@ -3,6 +3,7 @@ import type {ISearchItem} from './SearchItem';
 
 import {useState} from 'react';
 import {Popover} from '@gravity-ui/uikit';
+import block from 'bem-cn-lite';
 
 import {useTranslation} from '../../hooks';
 import {HTML} from '../HTML';
@@ -10,7 +11,10 @@ import {getPublicTags} from '../TagsFilter/utils';
 
 import './SearchResultCard.scss';
 
+const b = block('dc-search-card');
+
 interface CardProps {
+    className?: string;
     item: ISearchItem;
     tagLink: (tag: string) => string | null;
     onTagClick?: MouseEventHandler<HTMLAnchorElement>;
@@ -31,7 +35,7 @@ function ResultTag({
 
     return (
         <span
-            className="dc-search-card__tag"
+            className={b('tag')}
             onFocus={() => setOpen(true)}
             onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
@@ -57,11 +61,11 @@ function ResultTag({
     );
 }
 
-export function SearchResultCard({item, tagLink, onOpen, onTagClick}: CardProps) {
+export function SearchResultCard({item, tagLink, onOpen, onTagClick, className}: CardProps) {
     return (
-        <div className="dc-search-card dc-search-page__search-item">
-            <div className="dc-search-card__heading">
-                <a className="dc-search-card__title" href={item.url} onClick={() => onOpen?.(item)}>
+        <div className={b(null, className)}>
+            <div className={b('heading')}>
+                <a className={b('title')} href={item.url} onClick={() => onOpen?.(item)}>
                     <HTML>{item.title}</HTML>
                 </a>
                 {getPublicTags(item.tags || []).map((tag) => {
@@ -71,8 +75,8 @@ export function SearchResultCard({item, tagLink, onOpen, onTagClick}: CardProps)
                     ) : null;
                 })}
             </div>
-            {item.source && <div className="dc-search-card__source">{item.source}</div>}
-            <HTML className="dc-search-card__description">{item.description}</HTML>
+            {item.source && <div className={b('source')}>{item.source}</div>}
+            <HTML className={b('description')}>{item.description}</HTML>
         </div>
     );
 }

@@ -163,7 +163,7 @@
     "diplodoc"
   ],
   "overrides": {
-    "@babel/core": "^7.29.0",
+    "@babel/core": "^7.29.16",
     "i18next": {
       "typescript": "$typescript"
     },
